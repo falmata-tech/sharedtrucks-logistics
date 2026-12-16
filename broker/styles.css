@@ -99,3 +99,9 @@ main:focus{outline:none}
 .help a{color:#082f50;text-decoration:underline;text-underline-offset:4px}
 .help a:hover{color:#ab4100}
 @media(max-width:680px){.help{text-align:left}.help a{display:block;padding-block:5px}}
+
+footer.wrap{flex-wrap:wrap;padding-bottom:20px}
+.site-credit{box-sizing:border-box;width:100%;margin-top:24px;padding-top:17px;border-top:1px solid #e2ebf1;text-align:center;color:#48667f;font-size:13px;line-height:1.6}
+.site-credit a{color:#082f50;font-weight:600;text-underline-offset:3px}
+.site-credit a:is(:hover,:focus-visible){text-decoration:underline;text-decoration-color:#ff7925;text-decoration-thickness:2px}
+@media(max-width:840px){.site-credit{margin-top:0}}
