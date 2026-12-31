@@ -101,7 +101,8 @@ class BrokerSite(unittest.TestCase):
                 services, faq = below.split('<section id="faq">')
                 for field in ("nav_vision", "vision_title", "business", "transporter", "region_goal"):
                     self.assertIn(copy[field], vision)
-                for field in ("nav_services", "shared_title", "shared_body", "full_title", "full_body", "start_intro"):
+                for field in ("nav_services", "shared_title", "shared_body", "full_title", "full_body",
+                              "start_intro", "start_chat", "start_quote"):
                     self.assertIn(copy[field], services)
                 self.assertIn(f'href="#shipment">{copy["start_link"]}', services)
                 self.assertEqual(manifest["shortcuts"][1]["name"], copy["nav_services"])
