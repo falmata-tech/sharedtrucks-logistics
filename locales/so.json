@@ -16,7 +16,6 @@
   "fallback": "La hadal SharedTrucks ama codso qiimaha raridda",
   "shipper_info": "Noo sheeg waxa aad dirayso, halka aad u dirayso iyo goorta aad dirayso. Waxaan kaa caawinaynaa inaad kala doorato gaari la wadaago iyo gaari kuu gaar ah.",
   "shipper_link": "La hadal SharedTrucks",
-  "pause": "Haki",
   "journey": "Hal gaari, alaab kala duwan",
   "period": ".",
   "matching": "Dadka alaabta dira iyo kuwa guddooma waxay gaadiid ka codsadaan CargoChatter. Gaadiidleydu waxay Loadgistic ku sheegaan halka ay u socdaan iyo booska u bannaan. Waxaan eegnaa taariikhda safarka, culayska iyo nooca alaabta si aan u kala dooranno waxa isla safri kara.",
@@ -62,5 +61,14 @@
   "language.label": "Dooro luqadda",
   "error.title": "Boggan lama helin.",
   "error.description": "Booqo boggayaga hore si aad u ogaato adeegga xamuulka wada socda, una codsato qiimaha raridda.",
-  "error.home": "Tag bogga hore"
+  "error.home": "Tag bogga hore",
+  "install": "Rakib abka",
+  "install_ios": "Safari ka taabo Share, kadib Add to Home Screen. Haddii Open as Web App kuu muuqdo, daar oo taabo Add.",
+  "install_browser": "Ka dooro Install SharedTrucks ama Add to Home Screen liiska biraawsarkaaga haddii ay ku jiraan.",
+  "install_note": "Kaydi sheekaysiga martida ka hor intaadan u wareegin abka. Wada hadalka iyo codsiga qiimuhu waxay u baahan yihiin internet.",
+  "close": "Xir",
+  "offline": "Internet ma jiro. Dib ugu xir internetka si aad u wada hadasho ama qiime u codsato. Adeegyadeenna hoos ayaad ka akhrisan kartaa.",
+  "retry": "Isku day mar kale",
+  "update": "Cusboonaysiin ayaa diyaar ah. Kaydi shaqadaada ka hor intaadan bogga dib u furin.",
+  "refresh": "Dib u fur"
 }

@@ -1,0 +1,32 @@
+{
+  "id": "/",
+  "scope": "/",
+  "start_url": "/am/",
+  "lang": "am",
+  "name": "SharedTrucks Freight Broker PLC",
+  "short_name": "SharedTrucks",
+  "description": "በመላው ኢትዮጵያ መረጃቸውን ያጣራናቸው አጓጓዦች በመኪናቸው ላይ ያለውን ክፍት ቦታ በኢንተርኔት ያሳውቁናል። ጭነትዎ ወደሚሄድበት አቅጣጫ የሚጓዝ መኪና እናገኝልዎታለን። ወጪውን ከሌሎች ጋር ይጋራሉ።",
+  "display": "standalone",
+  "theme_color": "#fffaf0",
+  "background_color": "#fffaf0",
+  "icons": [
+    {
+      "src": "/broker/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/broker/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/broker/assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

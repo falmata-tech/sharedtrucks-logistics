@@ -16,7 +16,6 @@
   "fallback": "SharedTrucks waliin haasa’aa ykn gatii gaafadhaa",
   "shipper_info": "Meeshaa akkamii, eessaa gara eessaatti, yoom akka ergitan nutti himaa. Konkolaataa warra kaan waliin qooddachuu ykn guutuu isaa kireeffachuu keessaa akka filattan isin gargaarra.",
   "shipper_link": "SharedTrucks waliin haasa’aa",
-  "pause": "Dhaabi",
   "journey": "Fe’umsa namoota hedduu konkolaataa tokkoon",
   "period": ".",
   "matching": "Warri meeshaa erganis ta’e warri fudhatan karaa CargoChatter geejjiba gaafatu. Geejjibdoonni immoo karaa itti deemanii fi bakka duwwaa qaban Loadgistic irratti beeksisu. Nuti guyyaa imalaa, ulfaatinaa fi gosa meeshaa ilaallee kanneen waliin fe’amuu danda’an filanna.",
@@ -62,5 +61,14 @@
   "language.label": "Afaan filadhaa",
   "error.title": "Fuulli kun hin argamne.",
   "error.description": "Waa’ee geejjiba fe’umsaa waloo ilaaluuf fi gatii gaafachuuf gara fuula jalqabaa keenyaa deemaa.",
-  "error.home": "Gara fuula jalqabaatti deemaa"
+  "error.home": "Gara fuula jalqabaatti deemaa",
+  "install": "Appii fe’adhaa",
+  "install_ios": "Safari irratti Share itti aansuun Add to Home Screen tuqaa. Open as Web App yoo mul’ate banaatii Add tuqaa.",
+  "install_browser": "Baafata biraawzarii keessanii keessaa Install SharedTrucks ykn Add to Home Screen yoo jiraate filadhaa.",
+  "install_note": "Gara appiitti osoo hin ce’in haasawa keessummaa keessan ol kaa’aa. Haasa’uu fi gatii gaafachuuf interneetiin barbaachisa.",
+  "close": "Cufi",
+  "offline": "Interneetiin hin jiru. Haasa’uu fi gatii gaafachuuf deebi’aa wal qunnamaa. Waa’ee tajaajila keenyaa armaan gaditti dubbisuu dandeessu.",
+  "retry": "Irra deebi’aa yaalaa",
+  "update": "Fooyya’iinsi qophaa’eera. Fuula haaromsuu dura hojii keessan ol kaa’aa.",
+  "refresh": "Haaromsi"
 }

@@ -16,7 +16,6 @@
   "fallback": "Chat with SharedTrucks or request a quote",
   "shipper_info": "Tell us what you need to move, where it’s going and when. Our team will help you choose between a shared load and a full truck.",
   "shipper_link": "Talk to SharedTrucks",
-  "pause": "Pause animation",
   "journey": "One truck, several shipments",
   "period": ".",
   "matching": "Shippers and receivers send freight requests through CargoChatter. Transporters share routes and open space on Loadgistic. Our team checks the dates, weight and type of goods to see which loads can travel together.",
@@ -62,5 +61,14 @@
   "language.label": "Choose language",
   "error.title": "Page not found.",
   "error.description": "Find shared truckload shipping and request a quote on our home page.",
-  "error.home": "Go to the home page"
+  "error.home": "Go to the home page",
+  "install": "Install app",
+  "install_ios": "In Safari, tap Share, then Add to Home Screen. Turn on Open as Web App if shown, then tap Add.",
+  "install_browser": "Open your browser menu and choose Install SharedTrucks or Add to Home Screen if available.",
+  "install_note": "Save any guest conversations before switching to the app. Chat and quotes need an internet connection.",
+  "close": "Close",
+  "offline": "You’re offline. Reconnect for chat and quotes. You can still read about our services below.",
+  "retry": "Try again",
+  "update": "An update is ready. Save your work before reloading.",
+  "refresh": "Reload"
 }

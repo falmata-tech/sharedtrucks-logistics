@@ -2,13 +2,18 @@
 <html lang="am">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>SharedTrucks Freight Broker PLC | በኢትዮጵያ ውስጥ የጋራ የጭነት መኪና አገልግሎት</title>
   <meta name="description" content="በመላው ኢትዮጵያ መረጃቸውን ያጣራናቸው አጓጓዦች በመኪናቸው ላይ ያለውን ክፍት ቦታ በኢንተርኔት ያሳውቁናል። ጭነትዎ ወደሚሄድበት አቅጣጫ የሚጓዝ መኪና እናገኝልዎታለን። ወጪውን ከሌሎች ጋር ይጋራሉ።">
+  <meta name="theme-color" content="#fffaf0">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="SharedTrucks">
   <link rel="icon" href="/broker/assets/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/am/site.webmanifest">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/broker/assets/inter-variable.woff2">
-  <link rel="stylesheet" href="/broker/styles.css?v=a485fc16a3">
-  <script src="/broker/site.js?v=2e813681c6" defer></script>
+  <link rel="stylesheet" href="/broker/styles.css?v=60cb94e821">
+  <script src="/broker/site.js?v=2f4228e15f" defer></script>
   <script src="https://cargochatter.com/shipment-widget.js" defer></script>
   <link rel="canonical" href="https://sharedtrucks.com/am/">
   <link rel="alternate" hreflang="en" href="https://sharedtrucks.com/"/>
@@ -18,9 +23,8 @@
   <link rel="alternate" hreflang="x-default" href="https://sharedtrucks.com/"/>
   <noscript>
     <style>
-      .menu, .language, .scene, .route, .mini, .art { display: none }
-      .journey, .blue article { display: block }
-      .delivery { margin-top: 24px }
+      .menu, .language, .route, .mini, .art { display: none }
+      .journey, .choices article { display: block }
       .locale-links { display: flex; flex-wrap: wrap; gap: 6px 16px }
     </style>
   </noscript>
@@ -29,13 +33,19 @@
 <a class="skip" href="#main">ወደ ዋናው ገጽ ይሂዱ</a>
 <header id="top">
   <div class="wrap">
-    <a href="#main"><img width="228" height="46" src="/broker/assets/sharedtrucks-broker-horizontal.svg" alt="SharedTrucks Freight Broker PLC"></a>
+    <a class="brand" href="#main"><img width="228" height="46" src="/broker/assets/sharedtrucks-broker-horizontal.svg" alt="SharedTrucks Freight Broker PLC"></a>
     <label class="language">
-      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2 12h20"/></svg>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2 12h20"/></svg>
       AM
       <select aria-label="ቋንቋ"><option lang="en" value="/">English</option><option lang="am" value="/am/" selected>አማርኛ</option><option lang="om" value="/om/">Afaan Oromoo</option><option lang="so" value="/so/">Soomaali</option></select>
     </label>
-    <button class="menu" aria-expanded="false" aria-controls="nav">ምናሌ</button>
+    <button class="install" hidden aria-haspopup="dialog" aria-controls="install-guide" title="መተግበሪያውን ይጫኑ" aria-label="መተግበሪያውን ይጫኑ">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+      <span>መተግበሪያውን ይጫኑ</span>
+    </button>
+    <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="ምናሌ">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
     <nav id="nav">
       <a href="#journey">እንዴት ይሠራል?</a>
       <a href="#services">አገልግሎቶች</a>
@@ -50,31 +60,45 @@
     <div class="wrap">
       <div class="lead">
         <div class="region">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.75"/></svg>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.75"/></svg>
           የጭነት አገልግሎት በመላው ኢትዮጵያ
         </div>
         <h1>መኪና ይጋሩ። <span>ወጪን ይካፈሉ።</span></h1>
         <p>ወደሚፈልጉት አቅጣጫ ከሚጓዝ የተረጋገጠ አጓጓዥ ጋር እናገናኝዎታለን። ጭነትዎ ለሚይዘው ቦታ ብቻ ይክፈሉ።</p>
+        <div class="vista" aria-hidden="true">
+          <div class="truck">
+            <img src="/broker/assets/freight.svg" width="720" height="280" alt="">
+            <img class="livery" src="/broker/assets/sharedtrucks-broker-horizontal.svg" width="228" height="46" alt="">
+          </div>
+        </div>
       </div>
-      <div id="shipment" tabindex="-1" data-cargochatter="sharedtrucks" data-language="am">
-        <a href="https://cargochatter.com/widget/sharedtrucks?lang=am">
-          <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M8 4h16a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H14l-8 5v-6a5 5 0 0 1-3-4V9a5 5 0 0 1 5-5Z"/>
-            <path d="M10 12h12m-12 5h7"/>
-          </svg>
-          <span>ከSharedTrucks ጋር ይነጋገሩ ወይም ዋጋ ይጠይቁ</span>
-          <small>CargoChatter ↗</small>
-        </a>
+      <div class="desk">
+        <aside class="notice" id="offline" role="status" hidden>
+          <span>ኢንተርኔት የለም። ለውይይትና ለዋጋ ጥያቄ እንደገና ይገናኙ። ከታች ስለ አገልግሎታችን ማንበብ ይችላሉ።</span>
+          <button type="button" hidden>እንደገና ይሞክሩ</button>
+        </aside>
+        <div id="shipment" tabindex="-1" data-cargochatter="sharedtrucks" data-language="am">
+          <a href="https://cargochatter.com/widget/sharedtrucks?lang=am">
+            <svg aria-hidden="true" viewBox="0 0 32 32">
+              <path d="M8 4h16a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H14l-8 5v-6a5 5 0 0 1-3-4V9a5 5 0 0 1 5-5Z"/>
+              <path d="M10 12h12m-12 5h7"/>
+            </svg>
+            <span>ከSharedTrucks ጋር ይነጋገሩ ወይም ዋጋ ይጠይቁ</span>
+            <small>CargoChatter ↗</small>
+          </a>
+        </div>
+        <aside class="notice" id="update" role="status" hidden>
+          <span>አዲስ ስሪት ዝግጁ ነው። ገጹን ዳግም ከመጫንዎ በፊት ሥራዎን ያስቀምጡ።</span>
+          <button type="button">እንደገና ጫን</button>
+        </aside>
       </div>
     </div>
   </section>
   <section class="wrap journey" id="journey">
     <div>
+      <div class="eyebrow">እንዴት ይሠራል?</div>
       <h2>የተለያዩ ሰዎች ጭነት በአንድ መኪና<span>።</span></h2>
       <p>ጭነት የሚልኩና የሚቀበሉ ሰዎች በCargoChatter የመጓጓዣ ጥያቄ ይልካሉ። አጓጓዦች ደግሞ የሚሄዱበትን መንገድና ያላቸውን ቦታ በLoadgistic ያሳውቃሉ። እኛም ቀኑን፣ ክብደቱንና የዕቃውን ዓይነት አይተን አብረው ሊጓጓዙ የሚችሉ ጭነቶችን እንመርጣለን።</p>
-    </div>
-    <div class="scene"><div id="land"></div><button class="pause" aria-label="አቁም">Ⅱ</button></div>
-    <div class="delivery">
       <h3>ከመነሻ እስከ መድረሻ በአንድ መኪና</h3>
       <p>የትኛው ዕቃ ቀድሞ እንደሚወርድ አይተን የጭነቱን ቅደም ተከተል እናቅዳለን። ዕቃዎ መሀል ላይ በጭነት ማሰባሰቢያ ጣቢያ ሳይወርድ መድረሻው ይደርሳል።</p>
     </div>
@@ -83,11 +107,11 @@
       <div class="controls"><strong id="caption"></strong><button id="playRoute" aria-label="አቁም">Ⅱ</button></div>
     </div>
   </section>
-  <section class="blue" id="services">
+  <section class="services" id="services">
     <div class="wrap">
-      <div>
-        <h2>ለጭነትዎ ምን ያህል ቦታ ያስፈልጋል<span>?</span></h2>
-        <p class="audience">ከአርሶ አደሮችና ከትናንሽ ወርክሾፖች እስከ ትልልቅ ፋብሪካዎችና አከፋፋዮች ድረስ መጓጓዣ እናዘጋጃለን።</p>
+      <div class="intro">
+        <div><div class="eyebrow">አገልግሎቶች</div><h2>ለጭነትዎ ምን ያህል ቦታ ያስፈልጋል<span>?</span></h2></div>
+        <p>ከአርሶ አደሮችና ከትናንሽ ወርክሾፖች እስከ ትልልቅ ፋብሪካዎችና አከፋፋዮች ድረስ መጓጓዣ እናዘጋጃለን።</p>
       </div>
       <div class="choices">
         <article><div class="mini"></div><div><h3>መኪና ከሌሎች ጋር መጋራት</h3><p>ጥቂት ሳጥኖችም ቢሆኑ አብረው ሊጫኑ ከሚችሉ ዕቃዎች ጋር ይላኩ። የሚከፍሉት ለተጠቀሙበት ቦታ ብቻ ነው።</p></div></article>
@@ -100,7 +124,10 @@
     </div>
   </section>
   <section id="network" class="wrap">
-    <div class="intro"><h2>አብረን እንሥራ<span>።</span></h2><p>ከአጓጓዦችና ከአሽከርካሪዎች ጋር መሥራት ከመጀመራችን በፊት መረጃቸውን እናጣራለን። የሥራቸውንም ጥራት በየጊዜው እንገመግማለን። በዋጋ እንደራደራለን፣ ዕቃው የሚነሳበትን ጊዜ እናስተባብራለን። ለውጥ ሲኖር ላኪውን፣ አሽከርካሪውንና ተቀባዩን እናሳውቃለን።</p></div>
+    <div class="intro">
+      <div><div class="eyebrow">አብረን እንሥራ</div><h2>አብረን እንሥራ<span>።</span></h2></div>
+      <p>ከአጓጓዦችና ከአሽከርካሪዎች ጋር መሥራት ከመጀመራችን በፊት መረጃቸውን እናጣራለን። የሥራቸውንም ጥራት በየጊዜው እንገመግማለን። በዋጋ እንደራደራለን፣ ዕቃው የሚነሳበትን ጊዜ እናስተባብራለን። ለውጥ ሲኖር ላኪውን፣ አሽከርካሪውንና ተቀባዩን እናሳውቃለን።</p>
+    </div>
     <div class="paths">
       <article>
         <div class="art" aria-hidden="true"></div><h3>ዕቃ ለሚልኩና ለሚቀበሉ</h3>
@@ -117,11 +144,13 @@
   <section id="faq">
     <div class="wrap">
       <div id="offices">
+        <div class="eyebrow">ያግኙን</div>
         <h2>ያነጋግሩን<span>።</span></h2>
         <p>ስለ ጭነትዎ ለመጠየቅ፣ ስለ ቋሚ መስመር ለመነጋገር ወይም ቅሬታ ለማቅረብ በጅግጅጋ ወይም በአዲስ አበባ ቢሮአችን ይጎብኙን።</p>
         <a class="email" href="mailto:sharedtrucks.cargo@gmail.com?subject=%E1%88%B5%E1%88%88%20%E1%89%A2%E1%88%AE%20%E1%8C%89%E1%89%A5%E1%8A%9D%E1%89%B5%20%E1%8B%88%E1%8B%AD%E1%88%9D%20%E1%8C%AD%E1%8A%90%E1%89%B5">አድራሻ ወይም እርዳታ ለማግኘት ኢሜይል ይላኩ ↗</a>
       </div>
       <div class="questions">
+        <h3>ጥያቄና መልስ</h3>
         <details><summary>የት ድረስ ዕቃ ታጓጉዛላችሁ?</summary><p>በኢትዮጵያ ውስጥ ከከተማ ወደ ከተማና ከክልል ወደ ክልል መጓጓዣ እናዘጋጃለን። መኪና ማግኘት የሚወሰነው በመስመሩ፣ በቀኑና በጭነቱ ዓይነት ነው።</p></details>
         <details><summary>ዕቃው ከመጫኑ በፊት በምን ላይ እንስማማለን?</summary><p>ዋጋውን፣ ዕቃው መቼና የት እንደሚነሳና እንደሚደርስ፣ እንዲሁም ማን ምን እንደሚሠራ በኢንተርኔት ውል እንይዛለን። በመነሻና በመድረሻ ዕቃ የሚጭኑና የሚያወርዱ ሰዎችን ማዘጋጀት እንችላለን።</p></details>
         <details><summary>ጭነቴ የት እንደደረሰ ማየት እችላለሁ?</summary><p>አጓጓዡ ከፈቀደ ማየት የሚችሉት ማንነታቸው የተረጋገጠው የጭነቱ ላኪና ተቀባይ ብቻ ናቸው። ማን መቼ እንዳየ ይመዘገባል።</p></details>
@@ -132,11 +161,24 @@
   </section>
 </main>
 <footer class="wrap">
-  <img width="190" src="/broker/assets/sharedtrucks-broker-stacked.svg" alt="SharedTrucks Freight Broker PLC">
+  <img width="196" src="/broker/assets/sharedtrucks-broker-horizontal.svg" alt="SharedTrucks Freight Broker PLC">
   <a href="mailto:sharedtrucks.cargo@gmail.com">sharedtrucks.cargo@gmail.com ↗</a>
   <a href="#top">ወደ ላይ ይመለሱ ↑</a>
   <noscript><div class="locale-links"><a href="/" lang="en" hreflang="en">English</a><a href="/am/" lang="am" hreflang="am">አማርኛ</a><a href="/om/" lang="om" hreflang="om">Afaan Oromoo</a><a href="/so/" lang="so" hreflang="so">Soomaali</a></div></noscript>
   <small class="site-credit">ድረ ገጹን የሠራው <a href="https://marketvisiontech.com/">MarketVision Technology PLC</a></small>
 </footer>
+<dialog id="install-guide" aria-labelledby="install-title">
+  <form method="dialog">
+    <img src="/broker/assets/icon-192.png" alt="" width="68" height="68">
+    <h2 id="install-title">መተግበሪያውን ይጫኑ</h2>
+    <p id="install-ios" hidden>በSafari ውስጥ Share ከዚያ Add to Home Screen ይጫኑ። Open as Web App ከታየ ያብሩና Add ይጫኑ።</p>
+    <p id="install-browser" hidden>በአሳሽዎ ምናሌ ውስጥ Install SharedTrucks ወይም Add to Home Screen ካለ ይምረጡ።</p>
+    <p>ወደ መተግበሪያው ከመቀየርዎ በፊት የእንግዳ ውይይቶችን ያስቀምጡ። ለውይይትና ለዋጋ ጥያቄ ኢንተርኔት ያስፈልጋል።</p>
+    <div>
+      <button type="submit" autofocus>ዝጋ</button>
+      <button type="button" class="cta" id="install-now" hidden>መተግበሪያውን ይጫኑ</button>
+    </div>
+  </form>
+</dialog>
 </body>
 </html>

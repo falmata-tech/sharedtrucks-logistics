@@ -22,10 +22,7 @@ path('M418 -32V-177Q418 -189 432 -189H512Q528 -189 532 -176L559 -99V-4H540L526 -
 path('M427 -178H515Q520 -178 522 -169L544 -108H427Z','#a5d9ea')+path('M429 -176H495L445 -110H429Z','#daf4f6')+path('M494 -178H517L540 -110H519Z','#77b4d4')+
 box(423,-107,129,7,ink)+box(434,-91,22,6,ink,2)+path('M418 -62L559 -87V-73L418 -52Z',orange)+box(546,-65,14,23,'#ffe5a0',3)+box(534,-22,35,18,'#95b6c6',3)+box(519,-151,39,5,ink)+box(550,-156,14,34,ink,4)+box(421,-195,96,7,'#457aa2',3)+box(0,-39,10,17,'#f75432')+wheel(89)+wheel(485)}
 const tree=path('M-4 0L-2 -41L-34 -70L0 -48L28 -81L4 -39L4 0Z','#305971')+repeat(6,i=>`<ellipse cx="${i*19-47}" cy="${-68-Math.sin(i*.65)*12}" rx="26" ry="11" fill="#417484"/>`)
-const hills=path('M0 355L87 273L130 266L187 200L220 194L265 129L335 129L386 193L423 190L502 263L602 192L664 200L820 114V452H0Z','#c3e0ec')+path('M0 380L155 309L213 297L311 202L375 238L406 224L485 273L588 258L682 207L820 175V460H0Z','#93c1d4')+path('M0 413Q216 285 437 340T820 255V460H0Z','#6098ae')
 const cloud=dot(0,0,17,'white')+dot(25,-7,24,'white')+dot(54,2,15,'white')+box(-19,1,92,16,'white',8)
-$('#land').innerHTML=svg(820,530,`<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ceecff"/><stop offset="1" stop-color="#fff8e9"/></linearGradient><clipPath id="edge"><path d="M36 430Q-1 298 137 228C257 175 246 28 440 30Q526 27 598 68Q675 103 820 59V471H30Z"/></clipPath></defs><g clip-path="url(#edge)">`+box(0,0,820,470,'url(#sky)')+dot(604,157,81,'#ffae57')+g(337,107,.93,cloud,'cloud')+g(702,147,.7,cloud)+hills+repeat(12,i=>g(475+i*25,336-i%4*14,1,box(0,-55,23,105,'#78a8bb')+repeat(4,j=>box(3,-50+j*12,16,4,'#a5cada'))))+g(751,391,1.51,tree)+g(119,404,1.12,tree)+box(0,411,820,60,'#d1e1e7')+box(0,414,820,33,'#7595a7')+g(0,0,1,repeat(11,i=>box(i*93,438,57,3,'white')),'roadmarks')+'</g>'+repeat(3,i=>g(434+i*33,82-i%2*16,.8,path('M0 0Q12 0 16 6Q23 -1 33 0Q22 3 16 11Q11 4 0 0',navy)))+`<ellipse cx="421" cy="436" rx="301" ry="10" fill="#123554" opacity=".25"/>`+g(134,398,1.02,truck([1,0,2]))+g(82,466,.73,tree),document.documentElement.lang!=='en'?words[15]:'Three loads of packaged goods and produce fitting onto a stake-body truck against the Ethiopian highlands')
-
 const person=(c)=>dot(0,-74,11,'#82472d')+box(-12,-86,30,6,navy,3)+path('M-10 -64H9L14 -30H-12Z',c)+path('M-12 -30H14L12 0H4L0 -22L-5 0H-14Z',ink)+path('M3 -53L18 -37L31 -42V-34L15 -28L-3 -47Z','#a35d3a')
 const building=i=>box(0,-85,128,85,'#afcddd')+path('M-7 -84L64 -123L135 -84Z',i===0?orange:navy)+box(24,-65,81,65,'#467291')+repeat(4,j=>box(24,-64+j*8,81,3,'#729bb3'))+box(26,-32,77,32,navy)
 // One continuous strip of road. Each stop is a fixed point on the strip.
@@ -161,18 +158,10 @@ function stopRoute(value){
  sync()
 }
 function preference(){
- document.body.classList.toggle('reduce',motion.matches)
- pause(motion.matches)
  if(motion.matches)elapsed=stops[1][3]+2.13
  draw(elapsed)
  stopRoute(motion.matches)
 }
-function pause(stop){
- document.body.classList.toggle('paused',stop)
- $('.pause').textContent=stop?'▶':'Ⅱ'
- $('.pause').setAttribute('aria-label',stop?words[3]:words[2])
-}
-$('.pause').onclick=()=>{document.body.classList.remove('reduce');pause(!document.body.classList.contains('paused'))}
 playRoute.onclick=()=>stopRoute(!stopped)
 preference()
 motion.addEventListener('change',preference)
@@ -189,20 +178,144 @@ document.querySelectorAll('.art').forEach((el,i)=>{
  el.innerHTML=svg(420,164,dot(280,84,71,'#d2ecfa')+g(317,44,.57,cloud)+
  path('M12 145Q78 91 171 122T401 145Z','#c0dfec')+box(10,145,400,5,'#96becf',2)+(i?haulier:supplier),'')
 })
-const toggle=open=>{$('.menu').setAttribute('aria-expanded',open);$('nav').classList.toggle('open',open);$('.menu').textContent=open?words[1]:words[14]}
-$('.menu').onclick=()=>toggle(!$('nav').classList.contains('open'))
-$('nav').onclick=()=>toggle(false)
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nav').classList.contains('open')){toggle(false);$('.menu').focus()}})
 
-
-document.addEventListener('click',e=>{if(!e.target.closest('header'))toggle(false)})
-$('header').addEventListener('focusout',e=>{if(e.relatedTarget&&!$('header').contains(e.relatedTarget))toggle(false)})
-matchMedia('(max-width:1060px)').addEventListener('change',()=>toggle(false))
-
-const languagePicker=$('.language select')
-languagePicker.addEventListener('change',()=>{
- const current=[...document.querySelectorAll('main section[id]')].filter(s=>s.getBoundingClientRect().top<innerHeight*.35).pop()
- const target=current?'#'+current.id:(location.hash==='#shipment'?'#shipment':'')
- location.assign(languagePicker.value+target)
+const menu = $('.menu')
+const nav = $('nav')
+function toggle(open) {
+  menu.setAttribute('aria-expanded', String(open))
+  menu.setAttribute('aria-label', open ? words[1] : words[14])
+  menu.querySelector('path').setAttribute('d', open ? 'M5 5l14 14M19 5 5 19' : 'M3 6h18M3 12h18M3 18h18')
+  nav.classList.toggle('open', open)
+}
+menu.onclick = () => toggle(!nav.classList.contains('open'))
+nav.onclick = () => toggle(false)
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav.classList.contains('open')) {
+    toggle(false)
+    menu.focus()
+  }
 })
-addEventListener('pageshow',()=>languagePicker.value=location.pathname.replace('index.html',''))
+document.addEventListener('click', event => {
+  if (!event.target.closest('header')) toggle(false)
+})
+$('header').addEventListener('focusout', event => {
+  if (event.relatedTarget && !$('header').contains(event.relatedTarget)) toggle(false)
+})
+matchMedia('(max-width: 1080px)').addEventListener('change', () => toggle(false))
+
+const languagePicker = $('.language select')
+languagePicker.addEventListener('change', () => {
+  const current = [...document.querySelectorAll('main section[id]')]
+    .filter(section => section.getBoundingClientRect().top < innerHeight * .35).pop()
+  const target = current ? '#' + current.id : (location.hash === '#shipment' ? '#shipment' : '')
+  location.assign(languagePicker.value + target)
+})
+addEventListener('pageshow', () => languagePicker.value = location.pathname.replace('index.html', ''))
+
+const install = $('.install')
+const guide = $('#install-guide')
+const confirmInstall = $('#install-now')
+const standalone = matchMedia('(display-mode: standalone)')
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+let installEvent
+function installOptions() {
+  install.hidden = !window.isSecureContext || standalone.matches || !!navigator.standalone ||
+    !('serviceWorker' in navigator) || !guide.showModal
+  $('#install-ios').hidden = !isIOS || !!installEvent
+  $('#install-browser').hidden = isIOS || !!installEvent
+  confirmInstall.hidden = !installEvent
+}
+installOptions()
+standalone.addEventListener('change', installOptions)
+addEventListener('beforeinstallprompt', event => {
+  event.preventDefault()
+  installEvent = event
+  installOptions()
+})
+install.onclick = () => {
+  toggle(false)
+  guide.showModal()
+}
+confirmInstall.onclick = async () => {
+  const event = installEvent
+  if (!event) return
+  installEvent = null
+  guide.close()
+  try {
+    await event.prompt()
+  } finally {
+    installOptions()
+  }
+}
+addEventListener('appinstalled', () => {
+  guide.close()
+  installEvent = null
+  install.hidden = true
+})
+
+// An existing frame can hold an unsent draft. Never reload it on reconnect.
+const offline = $('#offline')
+const retry = $('#offline button')
+const cachedPage = document.documentElement.hasAttribute('data-offline')
+const hasWorkspace = () => !!$('#shipment iframe:not([inert])')
+function connectionChanged() {
+  offline.hidden = navigator.onLine && (!cachedPage || hasWorkspace())
+  retry.hidden = hasWorkspace()
+}
+function reconnect() {
+  if (hasWorkspace()) connectionChanged()
+  else location.reload()
+}
+retry.onclick = reconnect
+addEventListener('online', reconnect)
+addEventListener('offline', connectionChanged)
+addEventListener('pageshow', connectionChanged)
+connectionChanged()
+
+// Some devices report “online” through an outage and emit no reconnect event.
+// Check only the public page, with a bounded backoff and no cookies.
+async function checkConnection() {
+  if (document.hidden || !navigator.onLine || hasWorkspace()) return
+  try {
+    const response = await fetch(location.pathname, {
+      method: 'HEAD', cache: 'no-store', credentials: 'omit', redirect: 'error'
+    })
+    if (response.ok && !hasWorkspace()) reconnect()
+  } catch {
+    // Keep the manual retry control available.
+  }
+}
+if (cachedPage) {
+  for (const delay of [4000, 12000, 30000]) setTimeout(checkConnection, delay)
+  document.addEventListener('visibilitychange', checkConnection)
+}
+
+async function enableOfflinePages() {
+  const workers = navigator.serviceWorker
+  const registration = await workers.register('/sw.js', { updateViaCache: 'none' })
+  const notice = $('#update')
+  let requested = false
+  function checkForUpdate() {
+    notice.hidden = !(registration.waiting && workers.controller)
+  }
+  checkForUpdate()
+  registration.addEventListener('updatefound', () => {
+    registration.installing?.addEventListener('statechange', checkForUpdate)
+  })
+  $('#update button').onclick = () => {
+    if (!registration.waiting) return checkForUpdate()
+    requested = true
+    registration.waiting.postMessage('activate-update')
+  }
+  workers.addEventListener('controllerchange', () => {
+    if (requested) location.reload()
+    else checkForUpdate()
+  })
+}
+if ('serviceWorker' in navigator && window.isSecureContext) {
+  enableOfflinePages().catch(() => {
+    // Private browsing or a failed precache must not block online requests.
+    install.hidden = true
+  })
+}

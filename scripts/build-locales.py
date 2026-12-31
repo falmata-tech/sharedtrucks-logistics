@@ -7,6 +7,8 @@ from html import escape
 from pathlib import Path
 from string import Template
 
+from public_files import ASSETS, PAGES
+
 ROOT = Path(__file__).resolve().parents[1]
 LANGUAGES = {"en": "English", "am": "አማርኛ", "om": "Afaan Oromoo", "so": "Soomaali"}
 PATHS = {code: "/" if code == "en" else f"/{code}/" for code in LANGUAGES}
@@ -30,6 +32,43 @@ def sitemap():
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
         'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
         + entries + "</urlset>\n"
+    )
+
+
+def manifest(lang, path, description):
+    return json.dumps({
+        "id": "/", "scope": "/", "start_url": path, "lang": lang,
+        "name": "SharedTrucks Freight Broker PLC", "short_name": "SharedTrucks",
+        "description": description, "display": "standalone",
+        "theme_color": "#fffaf0", "background_color": "#fffaf0",
+        "icons": [
+            {"src": f"/broker/assets/icon-{name}.png", "sizes": f"{size}x{size}",
+             "type": "image/png", "purpose": purpose}
+            for name, size, purpose in (("192", 192, "any"), ("512", 512, "any"),
+                                        ("maskable-512", 512, "maskable"))
+        ],
+    }, ensure_ascii=False, indent=2) + "\n"
+
+
+def worker(pages, shared):
+    source = (ROOT / "scripts/worker-template.js").read_bytes()
+    version = hashlib.sha256(source)
+    assets = []
+    for url in [*PAGES, *ASSETS]:
+        if url == "/sw.js":
+            continue
+        name = PAGES.get(url, url[1:])
+        data = pages[name].encode() if name in pages else (ROOT / name).read_bytes()
+        version.update(url.encode())
+        version.update(data)
+        if url not in PAGES:
+            if url == "/broker/styles.css":
+                url += "?v=" + shared["styles_version"]
+            elif url == "/broker/site.js":
+                url += "?v=" + shared["script_version"]
+            assets.append(url)
+    return Template(source.decode()).substitute(
+        version=version.hexdigest()[:16], pages=json.dumps(list(PAGES)), assets=json.dumps(assets, indent=2)
     )
 
 
@@ -64,12 +103,14 @@ def render():
             f'<option lang="{code}" value="{PATHS[code]}"{" selected" if code == lang else ""}>{name}</option>'
             for code, name in LANGUAGES.items()
         )
+        pages[path[1:] + "site.webmanifest"] = manifest(lang, path, copy["description"])
         pages[path[1:] + "index.html"] = template.substitute(
             {key: escape(value) for key, value in copy.items()},
-            **shared, lang=lang, lang_code=lang.upper(), canonical=URLS[lang], options=options,
+            **shared, path=path, lang=lang, lang_code=lang.upper(), canonical=URLS[lang], options=options,
         )
     error = Template((ROOT / "error-template.html").read_text(encoding="utf-8"))
     pages["404.html"] = error.substitute(copies=json.dumps(errors, ensure_ascii=False).replace("<", "\\u003c"))
+    pages["sw.js"] = worker(pages, shared)
     return pages
 
 
@@ -89,7 +130,7 @@ def main():
             destination.write_text(page, encoding="utf-8")
     if stale:
         raise SystemExit("Rebuild with python3 scripts/build-locales.py. Out of date: " + ", ".join(stale))
-    print(f'{"Checked" if args.check else "Built"} {len(LANGUAGES)} languages, 404 and sitemap.')
+    print(f'{"Checked" if args.check else "Built"} {len(LANGUAGES)} languages, manifests, service worker, 404 and sitemap.')
 
 
 if __name__ == "__main__":

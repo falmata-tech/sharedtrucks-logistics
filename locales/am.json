@@ -16,7 +16,6 @@
   "fallback": "ከSharedTrucks ጋር ይነጋገሩ ወይም ዋጋ ይጠይቁ",
   "shipper_info": "ምን ዓይነት ዕቃ ወዴትና መቼ መላክ እንደሚፈልጉ ይንገሩን። መኪናውን ከሌሎች ጋር መጋራት ወይም ሙሉውን መከራየት እንዲመርጡ እንረዳዎታለን።",
   "shipper_link": "ከSharedTrucks ጋር ይነጋገሩ",
-  "pause": "አቁም",
   "journey": "የተለያዩ ሰዎች ጭነት በአንድ መኪና",
   "period": "።",
   "matching": "ጭነት የሚልኩና የሚቀበሉ ሰዎች በCargoChatter የመጓጓዣ ጥያቄ ይልካሉ። አጓጓዦች ደግሞ የሚሄዱበትን መንገድና ያላቸውን ቦታ በLoadgistic ያሳውቃሉ። እኛም ቀኑን፣ ክብደቱንና የዕቃውን ዓይነት አይተን አብረው ሊጓጓዙ የሚችሉ ጭነቶችን እንመርጣለን።",
@@ -62,5 +61,14 @@
   "language.label": "ቋንቋ ይምረጡ",
   "error.title": "ገጹ አልተገኘም።",
   "error.description": "ስለ ጋራ ጭነት ማጓጓዣ ለማወቅና ዋጋ ለመጠየቅ ወደ ዋናው ገጻችን ይሂዱ።",
-  "error.home": "ወደ ዋናው ገጽ ይሂዱ"
+  "error.home": "ወደ ዋናው ገጽ ይሂዱ",
+  "install": "መተግበሪያውን ይጫኑ",
+  "install_ios": "በSafari ውስጥ Share ከዚያ Add to Home Screen ይጫኑ። Open as Web App ከታየ ያብሩና Add ይጫኑ።",
+  "install_browser": "በአሳሽዎ ምናሌ ውስጥ Install SharedTrucks ወይም Add to Home Screen ካለ ይምረጡ።",
+  "install_note": "ወደ መተግበሪያው ከመቀየርዎ በፊት የእንግዳ ውይይቶችን ያስቀምጡ። ለውይይትና ለዋጋ ጥያቄ ኢንተርኔት ያስፈልጋል።",
+  "close": "ዝጋ",
+  "offline": "ኢንተርኔት የለም። ለውይይትና ለዋጋ ጥያቄ እንደገና ይገናኙ። ከታች ስለ አገልግሎታችን ማንበብ ይችላሉ።",
+  "retry": "እንደገና ይሞክሩ",
+  "update": "አዲስ ስሪት ዝግጁ ነው። ገጹን ዳግም ከመጫንዎ በፊት ሥራዎን ያስቀምጡ።",
+  "refresh": "እንደገና ጫን"
 }

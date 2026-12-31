@@ -1,0 +1,32 @@
+{
+  "id": "/",
+  "scope": "/",
+  "start_url": "/so/",
+  "lang": "so",
+  "name": "SharedTrucks Freight Broker PLC",
+  "short_name": "SharedTrucks",
+  "description": "Gaadiidleyda aan hubinnay ee ku kala sugan Itoobiya waxay internetka noogu soo sheegaan booska uga bannaan baabuurtooda. Waxaan kuu raadinnaa gaari u socda dhanka aad alaabta u dirayso. Kharashka waxaad la wadaagaysaa dadka kale.",
+  "display": "standalone",
+  "theme_color": "#fffaf0",
+  "background_color": "#fffaf0",
+  "icons": [
+    {
+      "src": "/broker/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/broker/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/broker/assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

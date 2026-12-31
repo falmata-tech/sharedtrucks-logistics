@@ -4,19 +4,10 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from public_files import ASSETS, PAGES
+
 ROOT = Path(__file__).resolve().parents[1]
 PORT = 4187
-PAGES = {"/": "index.html", **{f"/{code}/": f"{code}/index.html" for code in ("am", "om", "so")}}
-ASSETS = {
-    "/broker/styles.css": "text/css",
-    "/broker/site.js": "text/javascript",
-    "/broker/assets/inter-variable.woff2": "font/woff2",
-    "/assets/noto-sans-ethiopic.woff": "font/woff",
-    "/broker/assets/contours.svg": "image/svg+xml",
-    "/broker/assets/favicon.svg": "image/svg+xml",
-    "/broker/assets/sharedtrucks-broker-horizontal.svg": "image/svg+xml",
-    "/broker/assets/sharedtrucks-broker-stacked.svg": "image/svg+xml",
-}
 
 
 class Preview(BaseHTTPRequestHandler):
@@ -40,13 +31,17 @@ class Preview(BaseHTTPRequestHandler):
             data = (ROOT / PAGES[path]).read_bytes().replace(
                 b"https://cargochatter.com/", b"http://localhost:3000/"
             )
-        elif path in ASSETS:
+        elif path in ASSETS and (ROOT / path[1:]).is_file():
             mime = ASSETS[path]
             data = (ROOT / path[1:]).read_bytes()
         else:
             self.send_error(404)
             return
         self.send_response(200)
+        if path == "/sw.js":
+            self.send_header("Service-Worker-Allowed", "/")
+        if path in PAGES:
+            self.send_header("Permissions-Policy", 'microphone=(self "http://localhost:3000")')
         self.send_header("Content-Type", mime)
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")

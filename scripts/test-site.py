@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 """Smoke-test the generated site and its local preview without a network connection."""
+import json
+import re
+import struct
 import subprocess
 import sys
 import unittest
@@ -37,6 +40,11 @@ class BrokerSite(unittest.TestCase):
                 self.assertEqual(len(page.select("option", lang=lang, value=path, selected=None)), 1)
                 canonical = "https://sharedtrucks.com" + path
                 self.assertEqual(len(page.select("link", rel="canonical", href=canonical)), 1)
+                self.assertEqual(len(page.select("link", rel="manifest", href=path + "site.webmanifest")), 1)
+                self.assertEqual(len(page.select("link", rel="apple-touch-icon", href="/apple-touch-icon.png")), 1)
+                self.assertEqual(len(page.select("dialog", id="install-guide")), 1)
+                self.assertEqual(len(page.select("aside", id="offline", hidden=None)), 1)
+                self.assertEqual(len(page.select("aside", id="update", hidden=None)), 1)
                 self.assertNotIn("localhost", source)
                 self.assertNotIn("/shippers?browse", source)
                 self.assertNotIn("web3forms", source.lower())
@@ -58,9 +66,45 @@ class BrokerSite(unittest.TestCase):
                     if asset and asset.startswith("/"):
                         self.assertIn(asset.split("?")[0], ASSETS)
 
+    def test_manifest(self):
+        for path in PAGES:
+            lang = path.strip("/") or "en"
+            with self.subTest(lang=lang):
+                manifest = json.loads((ROOT / path[1:] / "site.webmanifest").read_text(encoding="utf-8"))
+                self.assertEqual(manifest["id"], "/")
+                self.assertEqual(manifest["scope"], "/")
+                self.assertEqual(manifest["start_url"], path)
+                self.assertEqual(manifest["lang"], lang)
+                self.assertEqual(manifest["display"], "standalone")
+                self.assertEqual({(icon["purpose"], icon["sizes"]) for icon in manifest["icons"]}, {
+                    ("any", "192x192"), ("any", "512x512"), ("maskable", "512x512"),
+                })
+                for icon in manifest["icons"] + [{"src": "/apple-touch-icon.png", "sizes": "180x180"}]:
+                    self.assertEqual(ASSETS[icon["src"]], "image/png")
+                    data = (ROOT / icon["src"][1:]).read_bytes()
+                    self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")
+                    width, height = struct.unpack(">II", data[16:24])
+                    self.assertEqual(f"{width}x{height}", icon["sizes"])
+
+    def test_offline_files(self):
+        worker = (ROOT / "sw.js").read_text(encoding="utf-8")
+        pages, assets = [json.loads(data) for data in re.findall(r"new Set\((\[[^)]*\])\)", worker)]
+        self.assertEqual(set(pages), set(PAGES))
+        self.assertEqual({path.split("?")[0] for path in assets}, set(ASSETS) - {"/sw.js"})
+        home = (ROOT / "index.html").read_text(encoding="utf-8")
+        for path in assets:
+            self.assertTrue(path.startswith("/") and not path.startswith("//"))
+            self.assertNotRegex(path, r"widget|auth|account|session|api/|cargochatter")
+            if "?" in path:
+                self.assertRegex(path, r"^/broker/(styles\.css|site\.js)\?v=[0-9a-f]{10}$")
+                self.assertIn(path, home)
+        self.assertEqual(ASSETS["/sw.js"], "text/javascript")
+        self.assertEqual(ASSETS["/site.webmanifest"], "application/manifest+json")
+
     def test_assets(self):
         for mime in ASSETS.values():
-            self.assertIn(mime, {"font/woff", "font/woff2", "image/svg+xml", "text/css", "text/javascript"})
+            self.assertIn(mime, {"font/woff", "font/woff2", "image/svg+xml", "image/png",
+                                 "text/css", "text/javascript", "application/manifest+json"})
         for path in [*ASSETS, *PAGES.values()]:
             file = (ROOT / path.lstrip("/")).resolve()
             self.assertTrue(file.is_file() and file.is_relative_to(ROOT), path)

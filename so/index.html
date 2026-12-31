@@ -2,13 +2,18 @@
 <html lang="so">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>SharedTrucks Freight Broker PLC | Gaadiidka xamuulka ee gudaha Itoobiya</title>
   <meta name="description" content="Gaadiidleyda aan hubinnay ee ku kala sugan Itoobiya waxay internetka noogu soo sheegaan booska uga bannaan baabuurtooda. Waxaan kuu raadinnaa gaari u socda dhanka aad alaabta u dirayso. Kharashka waxaad la wadaagaysaa dadka kale.">
+  <meta name="theme-color" content="#fffaf0">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="SharedTrucks">
   <link rel="icon" href="/broker/assets/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/so/site.webmanifest">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/broker/assets/inter-variable.woff2">
-  <link rel="stylesheet" href="/broker/styles.css?v=a485fc16a3">
-  <script src="/broker/site.js?v=2e813681c6" defer></script>
+  <link rel="stylesheet" href="/broker/styles.css?v=60cb94e821">
+  <script src="/broker/site.js?v=2f4228e15f" defer></script>
   <script src="https://cargochatter.com/shipment-widget.js" defer></script>
   <link rel="canonical" href="https://sharedtrucks.com/so/">
   <link rel="alternate" hreflang="en" href="https://sharedtrucks.com/"/>
@@ -18,9 +23,8 @@
   <link rel="alternate" hreflang="x-default" href="https://sharedtrucks.com/"/>
   <noscript>
     <style>
-      .menu, .language, .scene, .route, .mini, .art { display: none }
-      .journey, .blue article { display: block }
-      .delivery { margin-top: 24px }
+      .menu, .language, .route, .mini, .art { display: none }
+      .journey, .choices article { display: block }
       .locale-links { display: flex; flex-wrap: wrap; gap: 6px 16px }
     </style>
   </noscript>
@@ -29,13 +33,19 @@
 <a class="skip" href="#main">U gudub qaybta ugu muhiimsan</a>
 <header id="top">
   <div class="wrap">
-    <a href="#main"><img width="228" height="46" src="/broker/assets/sharedtrucks-broker-horizontal.svg" alt="SharedTrucks Freight Broker PLC"></a>
+    <a class="brand" href="#main"><img width="228" height="46" src="/broker/assets/sharedtrucks-broker-horizontal.svg" alt="SharedTrucks Freight Broker PLC"></a>
     <label class="language">
-      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2 12h20"/></svg>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2 12h20"/></svg>
       SO
       <select aria-label="Luqadda"><option lang="en" value="/">English</option><option lang="am" value="/am/">አማርኛ</option><option lang="om" value="/om/">Afaan Oromoo</option><option lang="so" value="/so/" selected>Soomaali</option></select>
     </label>
-    <button class="menu" aria-expanded="false" aria-controls="nav">Liiska</button>
+    <button class="install" hidden aria-haspopup="dialog" aria-controls="install-guide" title="Rakib abka" aria-label="Rakib abka">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+      <span>Rakib abka</span>
+    </button>
+    <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Liiska">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
     <nav id="nav">
       <a href="#journey">Sidee u shaqaysaa?</a>
       <a href="#services">Adeegyada</a>
@@ -50,31 +60,45 @@
     <div class="wrap">
       <div class="lead">
         <div class="region">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.75"/></svg>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.75"/></svg>
           Gaadiidka xamuulka ee Itoobiya
         </div>
         <h1>Hal gaari. <span>Kharash la wadaago.</span></h1>
         <p>Waxaan kuu helnaa gaadiidle aan hubinnay. Bixi oo keliya qiimaha booska aad isticmaasho.</p>
+        <div class="vista" aria-hidden="true">
+          <div class="truck">
+            <img src="/broker/assets/freight.svg" width="720" height="280" alt="">
+            <img class="livery" src="/broker/assets/sharedtrucks-broker-horizontal.svg" width="228" height="46" alt="">
+          </div>
+        </div>
       </div>
-      <div id="shipment" tabindex="-1" data-cargochatter="sharedtrucks" data-language="so">
-        <a href="https://cargochatter.com/widget/sharedtrucks?lang=so">
-          <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M8 4h16a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H14l-8 5v-6a5 5 0 0 1-3-4V9a5 5 0 0 1 5-5Z"/>
-            <path d="M10 12h12m-12 5h7"/>
-          </svg>
-          <span>La hadal SharedTrucks ama codso qiimaha raridda</span>
-          <small>CargoChatter ↗</small>
-        </a>
+      <div class="desk">
+        <aside class="notice" id="offline" role="status" hidden>
+          <span>Internet ma jiro. Dib ugu xir internetka si aad u wada hadasho ama qiime u codsato. Adeegyadeenna hoos ayaad ka akhrisan kartaa.</span>
+          <button type="button" hidden>Isku day mar kale</button>
+        </aside>
+        <div id="shipment" tabindex="-1" data-cargochatter="sharedtrucks" data-language="so">
+          <a href="https://cargochatter.com/widget/sharedtrucks?lang=so">
+            <svg aria-hidden="true" viewBox="0 0 32 32">
+              <path d="M8 4h16a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H14l-8 5v-6a5 5 0 0 1-3-4V9a5 5 0 0 1 5-5Z"/>
+              <path d="M10 12h12m-12 5h7"/>
+            </svg>
+            <span>La hadal SharedTrucks ama codso qiimaha raridda</span>
+            <small>CargoChatter ↗</small>
+          </a>
+        </div>
+        <aside class="notice" id="update" role="status" hidden>
+          <span>Cusboonaysiin ayaa diyaar ah. Kaydi shaqadaada ka hor intaadan bogga dib u furin.</span>
+          <button type="button">Dib u fur</button>
+        </aside>
       </div>
     </div>
   </section>
   <section class="wrap journey" id="journey">
     <div>
+      <div class="eyebrow">Sidee u shaqaysaa?</div>
       <h2>Hal gaari, alaab kala duwan<span>.</span></h2>
       <p>Dadka alaabta dira iyo kuwa guddooma waxay gaadiid ka codsadaan CargoChatter. Gaadiidleydu waxay Loadgistic ku sheegaan halka ay u socdaan iyo booska u bannaan. Waxaan eegnaa taariikhda safarka, culayska iyo nooca alaabta si aan u kala dooranno waxa isla safri kara.</p>
-    </div>
-    <div class="scene"><div id="land"></div><button class="pause" aria-label="Haki">Ⅱ</button></div>
-    <div class="delivery">
       <h3>Isla gaarigii ayaa alaabtaada gaarsiinaya meeshii aad u dirtay</h3>
       <p>Waxaan u kala hormarinnaa rarista sida alaabta loo kala dejin doono. Alaabtaadu gaariga ayay saarnaanaysaa ilaa ay ka gaarto meeshii loogu talagalay. Inta jidka lagu jiro laguma dejiyo xarun xamuul lagu ururiyo.</p>
     </div>
@@ -83,11 +107,11 @@
       <div class="controls"><strong id="caption"></strong><button id="playRoute" aria-label="Haki">Ⅱ</button></div>
     </div>
   </section>
-  <section class="blue" id="services">
+  <section class="services" id="services">
     <div class="wrap">
-      <div>
-        <h2>Immisa boos ayaad u baahan tahay<span>?</span></h2>
-        <p class="audience">Waxaan gaadiid u diyaarinnaa beeraleyda, farsamayaqaannada, warshadaha waaweyn iyo shirkadaha alaabta qaybiya.</p>
+      <div class="intro">
+        <div><div class="eyebrow">Adeegyada</div><h2>Immisa boos ayaad u baahan tahay<span>?</span></h2></div>
+        <p>Waxaan gaadiid u diyaarinnaa beeraleyda, farsamayaqaannada, warshadaha waaweyn iyo shirkadaha alaabta qaybiya.</p>
       </div>
       <div class="choices">
         <article><div class="mini"></div><div><h3>Gaari lala wadaago dad kale</h3><p>Xataa dhowr sanduuq ayaad la diri kartaa alaab kale oo la raacin karo. Waxaad bixisaa oo keliya qiimaha booska aad isticmaashay.</p></div></article>
@@ -100,7 +124,10 @@
     </div>
   </section>
   <section id="network" class="wrap">
-    <div class="intro"><h2>Nagu soo biir<span>.</span></h2><p>Waxaan hubinnaa xogta gaadiidleyda iyo darawallada ka hor inta aanan la shaqayn. Si joogto ah ayaan u eegnaa tayada shaqadooda. Waxaan ka gorgortannaa qiimaha oo aan isku dubbaridnaa goorta alaabta la qaadayo. Haddii qorshuhu is beddelo, waxaan la socodsiinnaa diraha, darawalka iyo qofka alaabta guddoomaya.</p></div>
+    <div class="intro">
+      <div><div class="eyebrow">Nagu soo biir</div><h2>Nagu soo biir<span>.</span></h2></div>
+      <p>Waxaan hubinnaa xogta gaadiidleyda iyo darawallada ka hor inta aanan la shaqayn. Si joogto ah ayaan u eegnaa tayada shaqadooda. Waxaan ka gorgortannaa qiimaha oo aan isku dubbaridnaa goorta alaabta la qaadayo. Haddii qorshuhu is beddelo, waxaan la socodsiinnaa diraha, darawalka iyo qofka alaabta guddoomaya.</p>
+    </div>
     <div class="paths">
       <article>
         <div class="art" aria-hidden="true"></div><h3>Dadka alaabta dira iyo kuwa guddooma</h3>
@@ -117,11 +144,13 @@
   <section id="faq">
     <div class="wrap">
       <div id="offices">
+        <div class="eyebrow">Nala xiriir</div>
         <h2>Nala xiriir<span>.</span></h2>
         <p>Nagu soo booqo xafiisyadayada Jigjiga ama Addis Ababa haddii aad su’aal ka qabto xamuul, aad rabto heshiis gaadiid oo joogto ah ama aad u baahan tahay in lagaa caawiyo xallinta khilaaf.</p>
         <a class="email" href="mailto:sharedtrucks.cargo@gmail.com?subject=Booqasho%20xafiis%20ama%20su%E2%80%99aal%20xamuul">Iimayl noogu soo dir si aad u hesho cinwaanka ama caawimo ↗</a>
       </div>
       <div class="questions">
+        <h3>Su’aalo</h3>
         <details><summary>Jidadkee ayaad ka shaqaysaan?</summary><p>Waxaan isku dubbaridnaa gaadiidka u kala goosha magaalooyinka iyo gobollada gudaha Itoobiya. Helitaanka gaari wuxuu ku xiran yahay jidka, taariikhda iyo nooca xamuulka.</p></details>
         <details><summary>Maxaan ku heshiinnaa ka hor inta aan alaabta la qaadin?</summary><p>Heshiiska aan internetka ku galno waxaan ku caddeynnaa qiimaha, goorta iyo halka alaabta laga qaadayo iyo halka la geynayo, iyo qof walba waxa uu qabanayo. Waxaan kuu diyaarin karnaa dad alaabta rara iyo kuwo dejiya.</p></details>
         <details><summary>Ma arki karaa halka uu xamuulkaygu marayo?</summary><p>Haddii gaadiidluhu oggolaado, waxaa arki kara oo keliya diraha iyo qofka alaabta guddoomaya marka la hubiyo aqoonsigooda. Mar kasta oo la eego, waxaa la diiwaangeliyaa qofka eegay iyo waqtiga uu eegay.</p></details>
@@ -132,11 +161,24 @@
   </section>
 </main>
 <footer class="wrap">
-  <img width="190" src="/broker/assets/sharedtrucks-broker-stacked.svg" alt="SharedTrucks Freight Broker PLC">
+  <img width="196" src="/broker/assets/sharedtrucks-broker-horizontal.svg" alt="SharedTrucks Freight Broker PLC">
   <a href="mailto:sharedtrucks.cargo@gmail.com">sharedtrucks.cargo@gmail.com ↗</a>
   <a href="#top">Kor u noqo ↑</a>
   <noscript><div class="locale-links"><a href="/" lang="en" hreflang="en">English</a><a href="/am/" lang="am" hreflang="am">አማርኛ</a><a href="/om/" lang="om" hreflang="om">Afaan Oromoo</a><a href="/so/" lang="so" hreflang="so">Soomaali</a></div></noscript>
   <small class="site-credit">Boggan waxaa dhisay <a href="https://marketvisiontech.com/">MarketVision Technology PLC</a></small>
 </footer>
+<dialog id="install-guide" aria-labelledby="install-title">
+  <form method="dialog">
+    <img src="/broker/assets/icon-192.png" alt="" width="68" height="68">
+    <h2 id="install-title">Rakib abka</h2>
+    <p id="install-ios" hidden>Safari ka taabo Share, kadib Add to Home Screen. Haddii Open as Web App kuu muuqdo, daar oo taabo Add.</p>
+    <p id="install-browser" hidden>Ka dooro Install SharedTrucks ama Add to Home Screen liiska biraawsarkaaga haddii ay ku jiraan.</p>
+    <p>Kaydi sheekaysiga martida ka hor intaadan u wareegin abka. Wada hadalka iyo codsiga qiimuhu waxay u baahan yihiin internet.</p>
+    <div>
+      <button type="submit" autofocus>Xir</button>
+      <button type="button" class="cta" id="install-now" hidden>Rakib abka</button>
+    </div>
+  </form>
+</dialog>
 </body>
 </html>

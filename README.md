@@ -1,6 +1,6 @@
 # SharedTrucks Freight Broker PLC
 
-The site serves English at `/`, Amharic at `/am/`, Afaan Oromoo at `/om/`, and Somali at `/so/`. Each page is static HTML with a canonical URL and alternate language links. The language picker keeps the current section. The truck animations use the current language and honor reduced motion.
+The site serves English at `/`, Amharic at `/am/`, Afaan Oromoo at `/om/`, and Somali at `/so/`. Each page is static HTML with a canonical URL and alternate language links. The language picker keeps the current section. The route animation uses the current language and honors reduced motion.
 
 ## Shipment requests
 
@@ -10,13 +10,23 @@ If the loader or frame fails, the localized link opens the same SharedTrucks wor
 
 Before publishing, verify that CargoChatter serves the loader and full-page workspace, and that the installation is approved for the deployed website origin and assigned to the correct company. Serving the HTML alone does not register an installation.
 
+## Install and work offline
+
+The header’s download button opens an install guide. A supported browser can offer a native install prompt. On iPhone or iPad, open the site in Safari, choose **Share → Add to Home Screen**, enable **Open as Web App** if offered, and tap **Add**. All four manifests share the app ID `/` and open the locale used at installation. Save guest conversations before changing browsers or opening a new app context.
+
+After a successful online visit, the service worker provides the four public homepages and their static assets offline. Chat, quotes, sign-in, shipment information and Loadgistic require a connection. The host never queues work. The worker uses an explicit list from `scripts/public_files.py`, with versioned CSS and JavaScript URLs. It caches only the initial anonymous requests. It never stores responses from browsing, the widget, APIs, or private and signed URLs. Keep the public URLs free of personalized responses.
+
+New public builds use a new cache name based on the page, asset and worker contents. An update waits for the user to choose **Reload** or for the old tabs to close. Other open tabs keep their current document. On reconnect an existing widget stays mounted to preserve drafts. If the cached page has no active widget, the app can recover on a network event, a return to the page, or a short series of checks against the public page. **Try again** also reloads it manually.
+
+Serve `/sw.js` as JavaScript at the root and `*.webmanifest` as `application/manifest+json`. Use HTTPS outside loopback. The local preview permits microphone delegation to the development widget. If a production proxy adds a restrictive Permissions-Policy, allow only the intended origin in addition to self, e.g. `microphone=(self "https://cargochatter.com")`. The iframe also needs its own permission delegation and the user’s browser permission.
+
 ## Edit and preview
 
 Use Python 3.9 or later. No dependencies need to be installed.
 
 1. Edit shared markup in `site-template.html`, page copy in `locales/{en,am,om,so}.json` and missing-page markup in `error-template.html`. Keep translation keys consistent. The builder escapes page copy as text.
 2. Edit styling and interactions in `broker/styles.css` and `broker/site.js`. These include the navigation, route captions and illustrations. The old root-level `styles.css`, `script.js`, `languages.js` and `site-config.js` are unused by the broker homepages.
-3. Rebuild and test. The builder versions the broker stylesheet and script based on their contents. Commit the generated HTML and sitemap alongside the inputs.
+3. Rebuild and test. The builder versions the broker stylesheet, script and worker based on their contents. Edit the worker in `scripts/worker-template.js`. Commit the generated HTML, manifests, `sw.js` and sitemap alongside the inputs.
 
 ```sh
 python3 scripts/build-locales.py
@@ -26,11 +36,13 @@ python3 scripts/preview.py
 
 Visit [localhost:4187](http://localhost:4187/) or [127.0.0.1:4187](http://127.0.0.1:4187/) for a cross-site check. The preview serves only the four homepages and their assets on loopback. It points the loader and fallback link to `http://localhost:3000`, where a development CargoChatter installation can allow `http://localhost:4187`. Without that app, the fallback link is visible but its destination is unavailable. The generated files themselves use the production CargoChatter origin.
 
-Run `python3 scripts/build-locales.py --check` to compare the generated files without writing. In a browser, verify both widget actions on narrow screens in all four languages, block the loader to check the fallback link, and test the language picker, mobile menu, pause controls, FAQ and network links.
+Run `python3 scripts/build-locales.py --check` to compare the generated files without writing. In a browser, verify both widget actions on narrow screens in all four languages, block the loader to check the fallback link, and test the language picker, mobile menu, route play/pause, FAQ and network links. Check the install guide with the keyboard. After the worker activates, switch offline, reload each locale, verify that services and contact details are readable, then reconnect. Verify that the only cache entries on this origin are the four homepages and listed public assets.
+
+Run `node --test scripts/test-worker.cjs` with Node 20+ to exercise request filtering and worker update behavior without a server.
 
 ## Brand and assets
 
-The broker logos, contours, favicon and Inter font are in `broker/assets/`. Amharic uses the self-hosted Noto Sans Ethiopic font in `assets/`. The fonts ship with their licenses. The vector truck illustrations show how freight sharing works and do not represent an owned fleet.
+The broker logos, app icons, illustrated highlands, freight truck, favicon and Inter font are in `broker/assets/`. Amharic uses the self-hosted Noto Sans Ethiopic font in `assets/`. The fonts ship with their licenses. The vector truck illustrations show how freight sharing works and do not represent an owned fleet.
 
 ## GitHub Pages
 
