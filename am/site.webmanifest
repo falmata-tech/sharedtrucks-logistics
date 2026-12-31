@@ -5,7 +5,7 @@
   "lang": "am",
   "name": "SharedTrucks Freight Broker PLC",
   "short_name": "SharedTrucks",
-  "description": "በኢትዮጵያ ውስጥ ዕቃ ለመላክ ወደ አንድ አቅጣጫ ከሚሄዱ ሌሎች ጭነቶች ጋር መኪና ይጋሩ ወይም መኪናውን ለብቻዎ ይያዙ። ከSharedTrucks ቡድን ጋር ይወያዩ ወይም ዋጋ ይጠይቁ።",
+  "description": "በኢትዮጵያ ውስጥ ዕቃ ሲልኩ መኪና ይጋሩ ወይም ለብቻዎ ይያዙ። SharedTrucks የተረጋገጠ አጓጓዥ ያፈላልግልዎታል፣ ጉዞውን ያቀናጃል፣ በዋጋውም ላይ ይደራደርልዎታል።",
   "display": "standalone",
   "shortcuts": [
     {

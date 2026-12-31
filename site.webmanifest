@@ -5,7 +5,7 @@
   "lang": "en",
   "name": "SharedTrucks Freight Broker PLC",
   "short_name": "SharedTrucks",
-  "description": "Share truck space with other shipments on your route or book a full truckload within Ethiopia. Message SharedTrucks or request a quote.",
+  "description": "Share truck space or book a full truckload in Ethiopia. SharedTrucks plans pickups, checks available space and negotiates rates with verified transporters.",
   "display": "standalone",
   "shortcuts": [
     {

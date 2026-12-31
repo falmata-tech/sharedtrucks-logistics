@@ -3,8 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>SharedTrucks Freight Broker PLC | Shared truckload in Ethiopia</title>
-  <meta name="description" content="Share truck space with other shipments on your route or book a full truckload within Ethiopia. Message SharedTrucks or request a quote.">
+  <title>SharedTrucks | Shared and full truckloads in Ethiopia</title>
+  <meta name="description" content="Share truck space or book a full truckload in Ethiopia. SharedTrucks plans pickups, checks available space and negotiates rates with verified transporters.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SharedTrucks">
+  <meta property="og:title" content="SharedTrucks | Shared and full truckloads in Ethiopia">
+  <meta property="og:description" content="Share truck space or book a full truckload in Ethiopia. SharedTrucks plans pickups, checks available space and negotiates rates with verified transporters.">
+  <meta property="og:url" content="https://sharedtrucks.com/">
+  <meta property="og:image" content="https://sharedtrucks.com/broker/assets/icon-512.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="SharedTrucks Freight Broker PLC">
+  <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#fffaf0">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="SharedTrucks">
@@ -12,7 +22,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/broker/assets/inter-variable.woff2">
-  <link rel="stylesheet" href="/broker/styles.css?v=c4420d2fe8">
+  <link rel="stylesheet" href="/broker/styles.css?v=cc2de6fa4b">
   <script src="/broker/site.js?v=7e0d85c1be" defer></script>
   <script id="cc-loader" src="https://cargochatter.com/shipment-widget.js" defer></script>
   <link rel="canonical" href="https://sharedtrucks.com/">
@@ -62,7 +72,7 @@
           Freight across Ethiopia
         </div>
         <h1>Share a truck. <span>Share the cost.</span></h1>
-        <p>We match your cargo with a verified transporter on your route. Pay only for the space you use.</p>
+        <p>We negotiate rates with our network of verified transporters, whether you need space for a few crates or the whole truck.</p>
         <div class="vista" role="group" aria-label="A truck drops off cartons in Bishoftu, picks up produce in Mojo and delivers two orders in Adama. Then it takes a full truckload to Addis Ababa.">
           <div class="landscape" aria-hidden="true">
             <svg class="road" viewBox="0 0 1600 380" preserveAspectRatio="none">
@@ -106,16 +116,45 @@
   <div class="wrap information">
     <section id="services">
       <div class="eyebrow" id="journey">How it works</div>
-      <h2>From pickup to delivery<span>.</span></h2>
-      <p>Tell us what you’re sending, where it’s going and when. For smaller loads, we find other shipments going the same way so you can share the cost.</p>
-      <p>Need a truck to yourself? Ask for a full truckload quote. Either way, your goods stay on the same truck until delivery.</p>
+      <h2>From ten crates to a truckload<span>.</span></h2>
+      <p>A grocer in Adama wants ten crates of tomatoes every week from a grower in Mojo. The cost of delivery could decide whether they do business.</p>
+      <div class="load-option">
+        <h3>
+          <svg aria-hidden="true" viewBox="0 0 60 32">
+            <g id="lorry">
+              <path fill="currentColor" d="M1 21h39V7h11l7 10v9H1z"/>
+              <path fill="#fff" d="M44 10h5.5l5 7H44z"/>
+              <path fill="var(--orange)" d="M40 18h18v4H40z"/>
+              <g fill="currentColor" stroke="#fff" stroke-width="1.5">
+                <circle cx="10" cy="26" r="5"/><circle cx="21" cy="26" r="5"/><circle cx="48" cy="26" r="5"/>
+              </g>
+            </g>
+            <path fill="var(--orange)" d="M2 10h11v9H2zM15 10h10v9H15z"/>
+            <path fill="currentColor" d="M27 4h11v15H27z"/>
+          </svg>
+          Shared truckload
+        </h3>
+        <p>Our route planning software helps us find a truck heading to Adama with room for the crates after a delivery in Bishoftu. We check what’s on board and time the pickup in Mojo. Sharing the cost helps the grower keep a regular customer. The transporter earns more on the same trip.</p>
+      </div>
+      <div class="load-option">
+        <h3>
+          <svg aria-hidden="true" viewBox="0 0 60 32">
+            <use href="#lorry"/>
+            <path fill="var(--orange)" d="M2 2h36v17H2z"/>
+          </svg>
+          Full truckload
+        </h3>
+        <p>After the last delivery in Adama, we can reserve the same truck for a factory shipping an order to Addis Ababa. The factory gets a direct delivery and the transporter gets a paid trip home. That gives us room to negotiate a better rate.</p>
+      </div>
     </section>
     <section id="faq">
       <h2>FAQs</h2>
-      <details><summary>Which routes do you cover?</summary><p>We arrange transport within Ethiopia, including between cities and regions. Availability depends on your route, dates and cargo.</p></details>
-      <details><summary>What do we agree before pickup?</summary><p>We confirm the price, pickup and delivery details and handling responsibilities in an online freight agreement. We can arrange local loaders and unloaders at either end.</p></details>
-      <details><summary>Can I track my shipment?</summary><p>When tracking is available, we’ll send a link in your shipment chat. Open Your shipments and choose the shipment to find the link again.</p></details>
-      <details><summary>Can fresh produce share a truck?</summary><p>It depends on travel time, temperature needs, packaging and the other goods on board. We check those details before matching a load.</p></details>
+      <details><summary>When should I book a truck of my own?</summary><p>Sharing can cost less if your goods can travel with others and the stops fit your schedule. A dedicated truck may be worth it for a tight deadline or special handling. For fresh produce, we check the packaging, temperature needs and time on the road.</p></details>
+      <details><summary>Which routes do you cover?</summary><p>We arrange shipments across Ethiopia. For pickup outside a city, tell us the nearest town and a landmark. We’ll check truck access and availability for your dates.</p></details>
+      <details><summary>What do you need for a quote?</summary><p>Tell us what you’re sending, where it’s going, where to pick it up and when it needs to arrive. An estimate of the size and weight helps, or you can send a photo in chat. For regular orders, tell us how often you ship so we can look for trips that fit your schedule.</p></details>
+      <details><summary>What’s included in the price?</summary><p>Your shipment agreement sets out the rate, pickup and delivery times, and who will load and unload. If you need help at either end, ask us to include it in your quote.</p></details>
+      <details><summary>Will my goods change trucks?</summary><p>Your goods stay on the same truck from pickup to delivery. On shared trips, we check which goods can travel together and plan the loading order so each shipment is easy to reach at its stop.</p></details>
+      <details><summary>Where can I track my shipment?</summary><p>After you accept a quote, open “Your shipments”, choose the shipment and select “Tracking”. If there’s no link yet, ask our team for an update in the chat.</p></details>
       <details><summary>What if something goes wrong?</summary><p>Tell us what happened in your shipment chat or <a href="mailto:sharedtrucks.cargo@gmail.com?subject=Shipment%20support">email our team</a>. We contact the driver, shipper and receiver, agree on next steps and escalate unresolved issues for review.</p></details>
     </section>
   </div>

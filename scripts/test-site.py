@@ -6,7 +6,9 @@ import struct
 import subprocess
 import sys
 import unittest
+from html import unescape
 from html.parser import HTMLParser
+from urllib.parse import urlsplit
 
 from preview import ASSETS, PAGES, ROOT
 
@@ -21,8 +23,8 @@ class Page(HTMLParser):
     def handle_starttag(self, tag, attrs):
         self.tags.append((tag, dict(attrs)))
 
-    def select(self, name, **attrs):
-        return [tag for key, tag in self.tags if name == key and attrs.items() <= tag.items()]
+    def select(self, tag_name, **attrs):
+        return [tag for key, tag in self.tags if tag_name == key and attrs.items() <= tag.items()]
 
 
 class BrokerSite(unittest.TestCase):
@@ -75,6 +77,31 @@ class BrokerSite(unittest.TestCase):
                     asset = attrs.get("src") if tag in ("img", "script") else attrs.get("href") if tag == "link" else None
                     if asset and asset.startswith("/"):
                         self.assertIn(asset.split("?")[0], ASSETS)
+
+    def test_services_and_sharing(self):
+        for path, file in PAGES.items():
+            lang = path.strip("/") or "en"
+            with self.subTest(lang=lang):
+                copy = json.loads((ROOT / "locales" / f"{lang}.json").read_text(encoding="utf-8"))
+                source = (ROOT / file).read_text(encoding="utf-8")
+                page = Page(source)
+                preview = {tag["property"]: tag["content"] for tag in page.select("meta") if "property" in tag}
+                self.assertEqual(preview["og:url"], page.select("link", rel="canonical")[0]["href"])
+                self.assertEqual(preview["og:title"], copy["title"])
+                self.assertEqual(preview["og:description"], page.select("meta", name="description")[0]["content"])
+                manifest = json.loads((ROOT / path[1:] / "site.webmanifest").read_text(encoding="utf-8"))
+                self.assertEqual(preview["og:description"], manifest["description"])
+                image = urlsplit(preview["og:image"])
+                self.assertEqual((image.scheme, image.netloc), ("https", "sharedtrucks.com"))
+                self.assertEqual(ASSETS[image.path], "image/png")
+                services, faq = unescape(source).split('<section id="services">')[1].split('<section id="faq">')
+                self.assertNotEqual(copy["shared_title"], copy["full_title"])
+                for option in ("shared", "full"):
+                    self.assertIn(copy[option + "_title"], services)
+                    self.assertIn(copy[option + "_body"], services)
+                for question in ("choice", "quote", "transfer", "tracking"):
+                    self.assertIn(f'<summary>{copy[question + "_question"]}</summary>', faq)
+                    self.assertIn(copy[question + "_answer"], faq)
 
     def test_manifest(self):
         for path in PAGES:
