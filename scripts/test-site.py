@@ -99,15 +99,19 @@ class BrokerSite(unittest.TestCase):
                 self.assertEqual(ASSETS[image.path], "image/png")
                 vision, below = unescape(source).split('<section id="vision"')[1].split('<section id="services">')
                 services, faq = below.split('<section id="faq">')
-                for field in ("nav_vision", "vision_title", "business", "transporter", "region_goal"):
+                for field in ("nav_vision", "vision_title", "business", "transporter", "service_context", "region_goal"):
                     self.assertIn(copy[field], vision)
                 for field in ("nav_services", "shared_title", "shared_body", "full_title", "full_body",
-                              "start_intro", "start_chat", "start_quote"):
+                              "start_intro", "start_chat", "start_quote", "start_record", "start_track"):
                     self.assertIn(copy[field], services)
                 self.assertIn(f'href="#shipment">{copy["start_link"]}', services)
                 self.assertEqual(manifest["shortcuts"][1]["name"], copy["nav_services"])
                 self.assertIn('href="#shipment"', faq)
-                for question in ("choice", "quote", "transfer", "tracking", "support"):
+                contact = services.split('<div class="start">')[1]
+                self.assertEqual(contact.count('<svg aria-hidden="true"'), 4)
+                for label in ("chat_label", "quote_label", "record_label", "track_label"):
+                    self.assertIn(f'<strong>{copy[label]}</strong>', contact)
+                for question in ("choice", "quote", "terms", "transfer", "tracking", "support"):
                     self.assertIn(f'<summary>{copy[question + "_question"]}</summary>', faq)
                     self.assertIn(copy[question + "_answer"], faq)
 

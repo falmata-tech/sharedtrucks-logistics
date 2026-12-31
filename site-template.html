@@ -116,9 +116,24 @@
         <h2>$vision_title</h2>
         <p>$region_goal</p>
       </div>
-      <div>
-        <p>$business</p>
-        <p>$transporter</p>
+      <div class="coordination">
+        <p>
+          <svg aria-hidden="true" viewBox="0 0 40 40">
+            <path fill="#fff0da" d="M17 15h16a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4v5l-7-5h-9a4 4 0 0 1-4-4V19a4 4 0 0 1 4-4Z"/>
+            <path fill="white" d="M8 4h16a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H14l-7 6v-6a5 5 0 0 1-4-5V9a5 5 0 0 1 5-5Z"/>
+            <path stroke="#c94b09" d="M10 12h12m-12 5h7"/>
+          </svg>
+          <span>$business $service_context</span>
+        </p>
+        <p>
+          <svg aria-hidden="true" viewBox="0 0 40 40">
+            <path d="M8 30h21a7 7 0 0 0 0-14H12m5-5-5 5 5 5"/>
+            <path fill="#fff0da" d="M27 3a6 6 0 0 1 6 6c0 4-6 10-6 10s-6-6-6-10a6 6 0 0 1 6-6Z"/>
+            <circle cx="27" cy="9" r="1.5" fill="#c94b09" stroke="none"/>
+            <circle cx="8" cy="30" r="4" fill="#ffad62"/>
+          </svg>
+          <span>$transporter</span>
+        </p>
       </div>
     </section>
     <section id="services">
@@ -164,19 +179,25 @@
           </article>
         </div>
         <div class="start">
-          <div>
-            <p>$start_intro</p>
-            <ul>
-              <li>
-                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 20H3l1.6-4.2A9 9 0 1 1 8 20Z"/><path d="M8 10h8M8 14h5"/></svg>
-                $start_chat
-              </li>
-              <li>
-                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h3l1.5 5-2.4 2.1a14 14 0 0 0 5.8 5.8l2.1-2.4 5 1.5v3a3 3 0 0 1-3.4 3A17 17 0 0 1 3 6.4 3 3 0 0 1 6 3Z"/></svg>
-                $start_quote
-              </li>
-            </ul>
-          </div>
+          <h3>$start_intro</h3>
+          <ul>
+            <li>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 20H3l1.6-4.2A9 9 0 1 1 8 20Z"/><path d="M8 10h8M8 14h5"/></svg>
+              <span><strong>$chat_label</strong> $start_chat</span>
+            </li>
+            <li>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h3l1.5 5-2.4 2.1a14 14 0 0 0 5.8 5.8l2.1-2.4 5 1.5v3a3 3 0 0 1-3.4 3A17 17 0 0 1 3 6.4 3 3 0 0 1 6 3Z"/></svg>
+              <span><strong>$quote_label</strong> $start_quote</span>
+            </li>
+            <li>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H5V3h1Zm8 0v6h5M9 14l2 2 4-4"/></svg>
+              <span><strong>$record_label</strong> $start_record</span>
+            </li>
+            <li>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.75"/></svg>
+              <span><strong>$track_label</strong> $start_track</span>
+            </li>
+          </ul>
           <a class="cta" href="#shipment">$start_link <span aria-hidden="true">↑</span></a>
         </div>
       </div>
