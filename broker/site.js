@@ -209,9 +209,8 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 }
 
 
-// The chassis, cargo and lift all use freight.svg's 720 × 280 coordinates.
-// Artwork stays independent of the workspace. Nothing in this loop measures,
-// moves or replaces the frame, even while a form grows or the keyboard opens.
+// Keep the original open truck's coordinates for the two people and their
+// loads. The new cab and wheels use a 720 × 280 drawing underneath.
 function startJourney() {
   const motion = matchMedia('(prefers-reduced-motion: reduce)')
   const control = $('#playRoute')
@@ -221,22 +220,36 @@ function startJourney() {
   const stripes = $('.road path')
   const view = $('.vista')
   const copies = (n, render) => Array.from({length:n}, (_, i) => render(i)).join('')
-  const use = (id, x, y) => `<use href="#${id}" x="${x}" y="${y}"/>`
-  const shipment = kind =>
-    copies(2, x => copies(2, y => use(kind, x * 62, y * 58)))
   const rim = (x, y) => `<g transform="translate(${x} ${y})">
     <g class="spokes" fill="#294755">
       <circle r="17"/><circle r="14" stroke-width="5" stroke="#a1bac7" stroke-dasharray="7.33 7.33"/>
       <circle r="10" fill="#dce4db"/><circle r="6"/>
     </g></g>`
+  const worker = (shirt, hat) => `
+    <g class="porter" fill="none" stroke-linecap="round">
+      <ellipse cy="0" rx="28" ry="4" fill="#183b54" opacity=".2"/>
+      ${copies(2, i => `<g class="leg">
+        <rect x="-6" y="-36" width="11" height="36" rx="5" fill="${i ? '#083559' : '#08263c'}"/>
+        <rect x="-6" y="-5" width="17" height="6" rx="2" fill="#08263c"/>
+      </g>`)}
+      <rect x="-5" y="-74" width="11" height="15" rx="3" fill="#87472f"/>
+      <circle cx="1" cy="-81" r="11" fill="#975333"/>
+      <rect x="8" y="-83" width="6" height="6" rx="2" fill="#975333"/>
+      <path fill="#08263c" d="M-11 -81V-87Q-8 -97 8 -92L13 -85H0L-5 -76Z"/>
+      <rect x="-12" y="-92" width="24" height="9" rx="4" fill="${hat}"/>
+      <rect x="-12" y="-86" width="32" height="4" rx="2" fill="${hat}"/>
+      <path fill="${shirt}" d="M-9 -68Q0 -72 11 -66L14 -34H-13Z"/>
+      <path fill="#ffefac" d="M-12-47h25v4h-25Z"/>
+      <path class="sleeve" stroke="${shirt}" stroke-width="12"/>
+      <path class="hand" stroke="#925136" stroke-width="8"/>
+    </g>`
 
   $('#depot').innerHTML = `<svg viewBox="0 0 720 280">
     <g class="warehouse">
       <path fill="#f5d3a0" d="M-183 213V-60h489v273Z"/>
       <path fill="#d99b5b" d="M-183-58h489v13h-489zm0 255h489v16h-489z"/>
       <path fill="#958165" d="M-193 213h510v16h-510Z"/>
-      <path fill="#0d364b" d="M-201-49l32-42h443l50 42Z"/>
-      <path fill="#174e63" d="M-182-69l12-19h443l16 14Z"/>
+      <path class="roof" fill="#0d364b" d="M-201-49l32-42h443l50 42Z"/>
       <path fill="#173243" d="M-155 212V-17H-22v229Z"/>
       <path stroke="#477083" stroke-width="10" d="M-155-9h133m-133 14h133m-133 14h133"/>
       <path fill="#ac7348" d="M-149 212v-91h67v91zm70 0v-58h48v58Z"/>
@@ -247,179 +260,179 @@ function startJourney() {
   transfer.innerHTML = `
     <defs>
       <g id="carton">
-        <rect width="59" height="55" rx="3" fill="#e07b36"/>
-        <path fill="#ffaf52" d="M0 0h52v52H0Z"/>
-        <path fill="#ffdc8a" d="M19 0h11v20H19Z"/>
-        <path fill="#fff0ce" d="M5 31h20v13H5Z"/>
-        <path stroke="#623d2f" stroke-width="2" d="M8 35h13m-13 4h8"/>
+        <rect width="62" height="49" rx="3" fill="#f29446"/>
+        <path fill="#ffb564" d="M0 0h62v7H0Z"/>
+        <path fill="#ffdb9a" d="M25 0h11v16H25Z"/>
+        <path fill="#fff1cc" d="M6 23h19v12H6Z"/>
+        <path fill="#083559" d="M8 26h12v2H8Zm0 4h8v1H8Z"/>
+        <path fill="#da6931" d="M56 0h6v49h-6Z"/>
       </g>
       <g id="produce">
-        <path fill="#d24525" d="M3 23a8 8 0 1 1 15-5A8 8 0 1 1 30 9a11 11 0 1 1 12 9 8 8 0 1 1 14 8Z"/>
-        <path fill="#156f61" d="M0 15h59v40H0Z"/>
-        <path stroke="#68c3a7" stroke-width="9" d="M0 20h59M0 34h59M0 48h59"/>
-        <path fill="#3a978b" d="M6 15h7v40H6zm40 0h7v40h-7z"/>
+        ${copies(5, i => `<circle cx="${8+i*11}" cy="${10-i%2*5}" r="7" fill="${i%2?'#d4502e':'#ff7236'}"/>`)}
+        <rect y="10" width="62" height="39" rx="3" fill="#288f88"/>
+        <path fill="#66c3a6" d="M0 11h62v9H0Zm0 13h62v9H0Zm0 13h62v9H0Z"/>
+        <path fill="#389c8a" d="M5 10h6v39H5Zm45 0h6v39h-6Z"/>
       </g>
       <g id="blue">
-        <rect width="59" height="55" rx="4" fill="#368bc5"/>
-        <path fill="#6db9ec" d="M1 2h57v10H1Z"/>
-        <path fill="#cef2f5" d="M6 0h5v54H6zm40 0h5v54h-5zM18 18h20v11H18Z"/>
+        <rect width="62" height="49" rx="5" fill="#4389bd"/>
+        <rect x="1" y="1" width="60" height="9" rx="3" fill="#84c7e9"/>
+        <path fill="#c7e5f0" d="M10 0h5v49h-5Zm37 0h5v49h-5Z"/>
+        <path fill="#d4efff" d="M23 20h16v8H23Z"/>
       </g>
-      <g id="crate">
-        <path fill="#b86b30" d="M0 0h121v113H0Z"/>
-        <path stroke="#d58b40" stroke-width="17" d="M0 13h121M0 34h121M0 55h121M0 76h121M0 97h121"/>
-        <path fill="none" stroke="#ffc977" stroke-width="9" d="M5 5h111v103H5zM6 106 115 6"/>
-        <path fill="#ffefd1" d="M20 21h36v26H20Z"/>
-        <path stroke="#754321" stroke-width="4" d="M25 29h26M25 37h18"/>
+      <g id="bundle">
+        <rect width="62" height="49" rx="3" fill="#be6327"/>
+        <path fill="#efa44e" d="M1 2h58v42H1Z"/>
+        <path fill="#ffd88e" d="M1 2h58v9H1Z"/>
+        <path fill="#fdeac9" d="M8 0h5v49H8zm38 0h5v49h-5Z"/>
+        <path fill="#153953" d="M19 14h21v9H19Z"/>
       </g>
-      <g id="pallet">
-        <path fill="#9e6842" d="M6 117h18v12H6zm48 0h16v12H54zm46 0h18v12h-18z"/>
-        <path fill="#eaba73" d="M0 114h122v8H0Z"/>
-      </g>
-      ${['carton','produce','blue','crate'].map((kind, i) => `
-        <g id="lot${i}">${kind === 'crate' ? use(kind,0,0) : shipment(kind)}${use('pallet',0,0)}</g>
-      `).join('')}
-      <clipPath id="door"><rect x="10" y="13" width="426" height="154"/></clipPath>
-      <g id="lift-tire"><circle r="24" fill="#062135"/><circle r="14" fill="#7f9aa6"/><circle r="8" fill="#1d4152"/></g>
     </defs>
-    ${rim(102,225)}${rim(180,225)}${rim(555.3,222.3)}
-    <g class="dock">
-      <g clip-path="url(#door)">
-        <rect x="10" y="13" width="426" height="154" fill="#0c293c"/>
-        <path fill="#365365" d="M15 20H430V161H15Z"/>
-        ${copies(11, i => `<path d="M${20+i*39} 20v141" stroke="#224154" stroke-width="5"/>`)}
-        <path d="M10 161h426" stroke="#c4d0cc" stroke-width="8"/>
-      </g>
-      <g class="lift">
-        <ellipse cx="-94" cy="270" rx="97" ry="7" fill="#011a2b" opacity=".5"/>
-        <path d="M-150 177l12-95h71l22 96" fill="none" stroke="#062b40" stroke-width="9"/>
-        <path fill="#f69425" d="M-149 74h87v13h-87Z"/>
-        <path stroke="#092d47" stroke-width="12" d="M-133 131v41h41"/>
-        <path fill="#0a547c" d="M-128 162v-35q1-20 20-12l14 35h18l9 29h-12l-7-16Z"/>
-        <path d="M-116 126l18 17 21-10" stroke-width="10" fill="none" stroke="#a96039"/>
-        <circle fill="#ae663f" cx="-115" cy="103" r="13"/>
-        <path fill="#ffba47" d="M-130 103q0-25 29-10l2 5h6v5Z"/>
-        <path fill="#ffac35" d="M-178 240v-54q2-16 17-16h67l14 27h30v-34h16v77Z"/>
-        <path fill="#db6d13" d="M-178 202h90v22h-90z"/>
-        <path fill="#082c43" d="M-178 224h149v31h-149zm144-165h16v194h-16Z"/>
-        <path fill="#7894a1" d="M-28 65h5v166h-5Z"/>
-        ${use('lift-tire',-141,246)}${use('lift-tire',-60,246)}
-        <path class="forks" fill="#08243b" d="M-26-49h12v49h151v7H-26Z"/>
-      </g>
-      <g class="pallets">${copies(3, () => '<use class="load"/>')}</g>
-    </g>`
+    <g transform="translate(144 134) scale(.6)">
+      ${rim(102,225)}${rim(180,225)}${rim(555.3,222.3)}
+    </g>
+    <g class="packages">${copies(4, () => '<use/>')}</g>
+    <g class="guard" transform="translate(148 269) scale(.704 .76)">
+      <rect y="-88" width="408" height="44" rx="4" fill="#083559"/>
+      ${copies(3, i => `<rect x="2" y="${-86+13*i}" width="404" height="10" rx="1" fill="#286093"/>`)}
+      ${copies(7, i => `<rect x="${i*67}" y="-100" width="7" height="54" rx="1" fill="#083559"/>`)}
+      <path fill="#083559" d="M0-101h409v6H0Z"/>
+      <path fill="#ff812e" d="M0-54h408v5H0Z"/>
+    </g>
+    <g class="carried"><use/><use/></g>
+    ${worker('#ed7026','#083559')}${worker('#24649b','#ffb747')}`
 
   const depot = $('.warehouse')
   const nameplate = depot.querySelector('text')
+  const roof = depot.querySelector('.roof')
   const wheels = transfer.querySelectorAll('.spokes')
-  const dock = $('.dock')
-  const door = $('#door rect')
-  const lift = $('.lift')
-  const forks = $('.forks')
-  const palletGroup = $('.pallets')
-  const pallets = palletGroup.querySelectorAll('.load')
+  const packages = transfer.querySelectorAll('.packages use')
+  const carried = transfer.querySelectorAll('.carried use')
+  const crew = Array.from(transfer.querySelectorAll('.porter'), node => ({
+    node, legs:node.querySelectorAll('.leg'), arm:node.querySelector('.sleeve'), hand:node.querySelector('.hand')
+  }))
   const clamp = x => Math.max(0, Math.min(1, x))
   const ease = t => clamp(t) ** 2 * (3 - 2 * clamp(t))
   function move(item, x, y = 0) {
     item.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)})`)
   }
 
-  // Dispatch first-out pallets closest to the rear door. One dedicated load
-  // occupies all three slots and is completely discharged at its destination.
+  // Shared loads occupy separate bays. Four matching bundles fill the bed
+  // for one customer. The crew works from the outside in when unloading.
+  const carton = {kind:'carton', x:225, side:0}
+  const blue = {kind:'blue', x:373, side:1}
+  const produce = {kind:'produce', x:225, side:0}
+  const [left, middleLeft, middleRight, right] = Array.from({length:4}, (_,i) => ({
+    kind:'bundle', x:184+72*i, side:i<2 ? 0 : 1
+  }))
+  const shared = [carton,blue], delivery = [produce,blue]
+  const inner = [middleLeft,middleRight], outer = [left,right]
   const stops = [
-    { city: locations.bishoftu, arrive: [0,1,2], leave: [null,1,2] },
-    { city: locations.adama, arrive: [null,1,2], leave: [3,3,3] },
-    { city: locations.addis, arrive: [3,3,3], leave: [0,1,2] },
+    {city:locations.bishoftu, steps:[{unload:[carton], stay:[blue]}]},
+    {city:locations.mojo, steps:[{load:[produce], stay:[blue]}]},
+    {city:locations.adama, steps:[{unload:delivery},{load:inner},{load:outer, stay:inner}]},
+    {city:locations.addis, steps:[{unload:outer, stay:inner},{unload:inner},{load:shared}]},
   ]
-  const drive = 3.4
-  const exchange = 2.05
-  const doorTime = .55
+  const drive = 1.55, stride = 792
   let period = 0
   for (const stop of stops) {
-    stop.moves = []
-    for (const bay of [0,1,2]) {
-      if (stop.arrive[bay] !== null && stop.arrive[bay] !== stop.leave[bay]) {
-        stop.moves.push({bay, pickup:false})
-      }
-    }
-    for (const bay of [2,1,0]) {
-      if (stop.leave[bay] !== null && stop.arrive[bay] !== stop.leave[bay]) {
-        stop.moves.push({bay, pickup:true})
-      }
-    }
     stop.time = period + drive
-    period = stop.end = stop.time + 2*doorTime + exchange*stop.moves.length
+    period = stop.time
+    for (const step of stop.steps) {
+      const moving = step.load || step.unload
+      step.time = period
+      step.items = [...moving, ...(step.stay || [])]
+      period += moving.length === 1 ? 2.15 : 2.6
+      step.end = period
+    }
+    stop.end = period
   }
 
-  // On wide displays the space behind the truck can exceed its length.
-  // Start beyond the left edge so the forklift always enters smoothly.
+  // In the original route view the walkers entered from just off screen.
+  // In the hero those edges depend on how wide the landscape is.
   const truck = $('.truck')
-  let approachDistance = 410
+  const edges = [-120,780]
   function measureApproach() {
     const bounds = truck.getBoundingClientRect()
     if (!bounds.width) return
-    const rearSpace = bounds.left - view.getBoundingClientRect().left
-    approachDistance = Math.max(410, rearSpace * 720 / bounds.width + 150)
+    const road = view.getBoundingClientRect()
+    const units = 432 / bounds.width
+    edges[0] = Math.min(-120,144+(road.left-bounds.left)*units-100)
+    edges[1] = Math.max(780,144+(road.right-bounds.left)*units+100)
   }
   const geometry = new ResizeObserver(measureApproach)
   geometry.observe(truck)
   geometry.observe(view)
   measureApproach()
 
-  // Run the same handoff backward for an unload. Forks rise before reaching
-  // the loading deck, then the pallet rolls into the open bay.
-  function handoff(progress, bay, pickup) {
-    const t = pickup ? progress : 1-progress
-    const height = 222 - 64*ease((t-.1)/.29)
-    const x = -approachDistance * (1 - ease(t/.39) + ease((t-.65)/.35))
-    move(lift, x)
-    move(forks, 0, height + 60*ease((t-.75)/.24))
-    const into = ease((t-.39)/.24)
-    move(pallets[bay], x * (1-into) + 11 + (20+bay*137)*into, height-129)
+  function place(element, item, x=item.x, y=196) {
+    const id = '#'+item.kind
+    const scale = item.kind === 'bundle' ? 1.1 : 1.28
+    if (element.getAttribute('href') !== id) element.setAttribute('href', id)
+    element.setAttribute('transform', `translate(${x-31*scale} ${y-24.5*scale}) scale(${scale})`)
+    element.style.display = ''
   }
-  function dockAt(stop, elapsed) {
-    const reveal = ease(Math.min(elapsed, stop.end-stop.time-elapsed)/doorTime)
-    const top = 167 - reveal*154
-    door.setAttribute('y',top)
-    const position = (elapsed-doorTime)/exchange
-    const index = Math.floor(position)
-    const active = stop.moves[index]
-    const contents = [...stop.arrive]
-    for (let i=0; i<index && i<stop.moves.length; i++) {
-      const move = stop.moves[i]
-      contents[move.bay] = move.pickup ? stop.leave[move.bay] : null
+
+  function handoff(item, slot, time, loading) {
+    if (time <= 0 || time >= 2.12) {
+      if (loading === (time >= 2.12)) place(slot,item)
+      return
     }
-    if (active?.pickup) contents[active.bay] = stop.leave[active.bay]
-    palletGroup.setAttribute('clip-path', reveal < 1 ? 'url(#door)' : 'none')
-    pallets.forEach((el, bay) => {
-      const kind = contents[bay]
-      el.style.display = kind === null ? 'none' : ''
-      if (kind === null) return
-      const cargo = '#lot'+kind
-      if (el.getAttribute('href') !== cargo) el.setAttribute('href', cargo)
-      move(el, 31+137*bay, 29)
-    })
-    lift.style.display = active ? '' : 'none'
-    if (active) handoff(position-index, active.bay, active.pickup)
+    const {side} = item
+    const {node,legs,arm,hand} = crew[side]
+    const dir = side ? -1 : 1
+    const walk = clamp(time/.84) - clamp((time-1.28)/.84)
+    const approach = walk*1.5 - .5*walk**3
+    const target = item.x-dir*48
+    const start = edges[side]
+    const x = start+(target-start)*approach
+    const step = Math.sin((x-start)*.063)*Math.min(1,(1-walk)*6)
+    const bob = Math.abs(step)*3
+
+    // Reverse the same handoff for unloading. Lift over the near rail,
+    // then settle into the bed before moving the parcel behind the rail.
+    const t = loading ? time : 2.12-time
+    const over = ease((t-.67)/.31)
+    const settle = ease((t-.98)/.24)
+    const reach = 1-ease((t-1.20)/.18)
+    const level = (over-.45*settle)*reach
+    const height = 239-78*over+35*settle
+    node.style.display = ''
+    node.setAttribute('transform', `translate(${x} ${310-bob}) scale(${dir*1.18} 1.18)`)
+    legs.forEach((leg, j) => leg.setAttribute('transform', `rotate(${step*(j?30:-30)} 0 -35)`))
+    const elbowX = 4+reach*12+step*10*(1-reach), elbowY = -39-reach*10-level*31
+    arm.setAttribute('d', `M-3 -62L${elbowX} ${elbowY}`)
+    hand.setAttribute('d', `M${elbowX} ${elbowY}L${elbowX+reach*19} ${elbowY+14-reach*21-level*12}`)
+    if (t < 1.22) place(t < .98 ? carried[side] : slot,item,x+dir*48,height-bob)
+    else place(slot,item)
   }
 
   function draw(t) {
     const index = stops.findIndex(stop => t < stop.end)
     const stop = stops[index]
-    const time = t-stop.time
-    const progress = ease(1 + time/drive)
+    const progress = ease(1+(t-stop.time)/drive)
     const speed = 4*progress*(1-progress)
-    const distance = (progress + index) * 2400
+    const distance = (progress + index) * stride
     const previous = progress < .5
-    const depotX = (previous ? -progress : 1-progress)*2400
-    const town = previous ? stops[(index+2)%3].city : stop.city
-    if (nameplate.textContent !== town) nameplate.textContent = town
-    depot.style.opacity = clamp(1.5-Math.abs(depotX)/750)
+    const depotX = (previous ? -progress : 1-progress)*stride/.6
+    const town = previous ? (index+stops.length-1)%stops.length : index
+    if (nameplate.textContent !== stops[town].city) {
+      nameplate.textContent = stops[town].city
+      roof.setAttribute('fill',town%2 ? '#0d364b' : '#bc5838')
+    }
+    depot.style.opacity = clamp(1.6-Math.abs(depotX)/410)
     move(depot, depotX)
-    stripes.setAttribute('stroke-dashoffset', (progress*8*205).toFixed(1))
-    for (const wheel of wheels) wheel.setAttribute('transform', `rotate(${progress*3600})`)
-    rig.style.transform = `translate(${-3*speed}%, ${Math.sin(distance/40)*speed*.45}%)`
-    dock.style.display = time < 0 ? 'none' : ''
-    if (time >= 0) dockAt(stop, time)
+    stripes.setAttribute('stroke-dashoffset', (progress*4*205).toFixed(1))
+    for (const wheel of wheels) wheel.setAttribute('transform', `rotate(${progress*4.5*360})`)
+    const bounce = speed*Math.sin(distance*6*Math.PI/stride)*1.4
+    rig.style.transform = `translate(${-27*speed/432*100}%, ${bounce/168*100}%)`
+    crew.forEach(({node}) => node.style.display = 'none')
+    for (const item of [...packages, ...carried]) item.style.display = 'none'
+    const step = stop.steps.find(step => t < step.end)
+    const moving = step.load || step.unload
+    step.items.forEach((item,i) => {
+      if (i < moving.length) handoff(item,packages[i],t-step.time-item.side*.46,!!step.load)
+      else place(packages[i],item)
+    })
   }
 
   let elapsed = drive/2, previous, frame, visible = false, stopped

@@ -189,7 +189,6 @@ h1 span { display: block; color: var(--rust) }
 #playRoute:hover svg { background: white }
 #playRoute:focus-visible { outline-color: white; border-radius: 50% }
 .truck { position: absolute; left: max(10%, calc(50% - var(--page) * .43)); bottom: 16%; width: min(34%, 520px) }
-.livery { position: absolute; left: 8%; width: 46%; top: 19% }
 .desk { position: relative; padding-block: clamp(40px, 5vw, 86px) }
 #shipment {
   background: white;
@@ -327,7 +326,7 @@ footer > a { padding-block: 13px }
   .lead p { font-size: 15px; line-height: 1.42; margin: auto; max-width: 44ch }
   .vista { height: min(39vw, 225px) }
   .road { width: 172%; max-width: none; left: -3.6% }
-  #playRoute { right: 2%; bottom: 5% }
+  #playRoute { right: 2%; top: 3%; bottom: auto }
   .truck { width: min(56%, 344px); left: max(20%, calc(50% - 184px)); bottom: 17% }
   .desk { width: min(100%, 530px); margin: auto; padding: 0 0 30px }
   #shipment { border-radius: 20px }
@@ -363,15 +362,15 @@ footer > a { padding-block: 13px }
   h1:lang(om), h1:lang(so), h1:lang(am) { font-size: 3.6vw }
   .vista { height: 25vw }
   .road { width: 100%; left: 0 }
-  #playRoute { right: 58%; bottom: 0 }
+  #playRoute { right: 58%; top: auto; bottom: 0 }
   #playRoute svg { width: 26px }
   .placeholder { min-height: 362px }
   .truck { width: 29%; left: 8% }
   .desk { padding-block: 8px 20px }
 }
 @media (max-height: 600px) and (max-width: 355px) {
-  .vista { height: 26vw }
-  .truck { width: 43% }
+  .vista { height: 28vw }
+  .truck { width: 42% }
 }
 @media (max-height: 360px) and (min-width: 550px) and (max-width: 660px) {
   html { --gutter: max(2vw, env(safe-area-inset-left), env(safe-area-inset-right)) }

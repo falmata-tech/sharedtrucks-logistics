@@ -16,7 +16,7 @@
   "period": ".",
   "matching": "Maal akka ergitan, eessatti fi yoom akka ergitan nutti himaa. Fe’umsi keessan xiqqaa yoo ta’e, baasii geejjibaa akka qooddattaniif fe’umsa biraa karaa sana deemu ni barbaanna.",
   "loading": "Konkolaataa guutuu isiniif qofa barbaadduu? Gatii isaa nu gaafadhaa. Filannoo lamaaniinuu meeshaan keessan konkolaataa itti fe’ameen bakka yaadame ga’a.",
-  "example": "Konkolaataan Bishooftuu fi Adaamaatti fe’umsa waloo buusee, Adaamaadhaa gara Finfinneetti fe’umsa guutuu geessa.",
+  "example": "Konkolaataan Bishooftuutti kaartoonota buusa. Moojootii kuduraa fe’ee Adaamaatti fe’umsa lama buusa. Achiis fe’umsa guutuu gara Finfinneetti geessa.",
   "pause_route": "Sochii konkolaataa dhaabi",
   "routes_question": "Karaa kamiin geejjiba qindeessitu?",
   "routes_answer": "Itoophiyaa keessatti magaalaa tokko irraa gara magaalaa biraatti, naannoo tokko irraa gara naannoo biraattis geejjiba qindeessina. Konkolaataa argachuun karaa, guyyaa fi gosa fe’umsaa irratti hundaa’a.",
@@ -50,6 +50,7 @@
   "play_route": "Sochii konkolaataa agarsiisi",
   "addis": "Finfinnee",
   "bishoftu": "Bishooftuu",
+  "mojo": "Moojoo",
   "adama": "Adaamaa",
   "opening": "Marii fi gaaffii gatii banuutti jirra",
   "unavailable": "Garee fe’umsaa waliin wal qunnamuu hin dandeenye. Asumatti irra deebi’aa yaalaa."

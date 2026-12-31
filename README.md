@@ -1,6 +1,6 @@
 # SharedTrucks Freight Broker PLC
 
-The site serves English at `/`, Amharic at `/am/`, Afaan Oromoo at `/om/`, and Somali at `/so/`. Each page is static HTML with a canonical URL and alternate language links. The language picker keeps the current section. The hero animation uses the current language and honors reduced motion. The truck delivers one shared load in Bishoftu and the other two in Adama. A full truckload goes from Adama to Addis Ababa. The two shipment options are explained next to the FAQ.
+The site serves English at `/`, Amharic at `/am/`, Afaan Oromoo at `/om/`, and Somali at `/so/`. Each page is static HTML with a canonical URL and alternate language links. The language picker keeps the current section. The hero animation uses the current language and honors reduced motion. The crew unloads cartons in Bishoftu, picks up produce in Mojo and delivers two orders in Adama. They then load the whole truck for a single delivery to Addis Ababa. The two shipment options are explained next to the FAQ.
 
 ## Shipment requests
 
@@ -14,7 +14,7 @@ Before publishing, verify that CargoChatter serves the loader and full-page work
 
 The header’s download button opens an install guide. A supported browser can offer a native install prompt. On iPhone or iPad, open the site in Safari, choose **Share → Add to Home Screen**, enable **Open as Web App** if offered, and tap **Add**. All four manifests share the app ID `/` and open the locale used at installation. On supported devices, the installed icon also offers shortcuts to chat and quotes, services and office contacts in that language. Save guest conversations before changing browsers or opening a new app context.
 
-After a successful online visit, the service worker provides the four public homepages and their static assets offline. Chat, quotes, sign-in and shipment information require a connection. The host never queues work. The worker uses an explicit list from `scripts/public_files.py`, with versioned CSS and JavaScript URLs. It caches only the initial anonymous requests. It never stores responses from browsing, the widget, APIs, or private and signed URLs. Keep the public URLs free of personalized responses.
+After a successful online visit, the service worker provides the four public homepages and their static assets offline. Chat, quotes, sign-in and shipment information require a connection. The host never queues work. The worker uses an explicit list from `scripts/public_files.py`, with versioned URLs for CSS, JavaScript and the truck illustration. It caches only the initial anonymous requests. It never stores responses from browsing, the widget, APIs, or private and signed URLs. Keep the public URLs free of personalized responses.
 
 New public builds use a new cache name based on the page, asset and worker contents. An update waits for the user to choose **Reload** or for the old tabs to close. Other open tabs keep their current document. On reconnect an existing widget stays mounted to preserve drafts. If the cached page has no active widget, the app can recover on a network event, a return to the page, or a short series of checks against the public page. **Try again** also reloads it manually.
 
@@ -26,7 +26,7 @@ Use Python 3.9 or later. No dependencies need to be installed.
 
 1. Edit shared markup in `site-template.html`, page copy in `locales/{en,am,om,so}.json` and missing-page markup in `error-template.html`. Keep translation keys consistent. The builder escapes page copy as text.
 2. Edit styling and interactions in `broker/styles.css` and `broker/site.js`. These include the navigation, route captions and illustrations. The old root-level `styles.css`, `script.js`, `languages.js` and `site-config.js` are unused by the broker homepages.
-3. Rebuild and test. The builder versions the broker stylesheet, script and worker based on their contents. Edit the worker in `scripts/worker-template.js`. Commit the generated HTML, manifests, `sw.js` and sitemap alongside the inputs.
+3. Rebuild and test. The builder versions the broker stylesheet, script, truck illustration and worker based on their contents. Edit the worker in `scripts/worker-template.js`. Commit the generated HTML, manifests, `sw.js` and sitemap alongside the inputs.
 
 ```sh
 python3 scripts/build-locales.py

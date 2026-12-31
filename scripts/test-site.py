@@ -61,7 +61,9 @@ class BrokerSite(unittest.TestCase):
                 self.assertEqual(len(page.select("section")), 3)
                 self.assertEqual(len(page.select("button", id="playRoute")), 1)
                 self.assertLess(source.index('id="playRoute"'), source.index('id="shipment"'))
-                self.assertTrue(page.select("svg", id="transfer")[0]["data-bishoftu"])
+                animation = page.select("svg", id="transfer")[0]
+                for town in ("bishoftu", "mojo", "adama", "addis"):
+                    self.assertTrue(animation["data-" + town])
                 self.assertLess(source.index('id="shipment"'), source.index('id="journey"'))
                 ids = [attrs["id"] for _, attrs in page.tags if "id" in attrs]
                 self.assertEqual(len(ids), len(set(ids)))
@@ -110,7 +112,7 @@ class BrokerSite(unittest.TestCase):
             self.assertTrue(path.startswith("/") and not path.startswith("//"))
             self.assertNotRegex(path, r"widget|auth|account|session|api/|cargochatter")
             if "?" in path:
-                self.assertRegex(path, r"^/broker/(styles\.css|site\.js)\?v=[0-9a-f]{10}$")
+                self.assertRegex(path, r"^/broker/(styles\.css|site\.js|assets/freight\.svg)\?v=[0-9a-f]{10}$")
                 self.assertIn(path, home)
         self.assertEqual(ASSETS["/sw.js"], "text/javascript")
         self.assertEqual(ASSETS["/site.webmanifest"], "application/manifest+json")

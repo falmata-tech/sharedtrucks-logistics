@@ -16,7 +16,7 @@
   "period": ".",
   "matching": "Tell us what you’re sending, where it’s going and when. For smaller loads, we find other shipments going the same way so you can share the cost.",
   "loading": "Need a truck to yourself? Ask for a full truckload quote. Either way, your goods stay on the same truck until delivery.",
-  "example": "A truck drops off shared loads in Bishoftu and Adama, then carries a full load to Addis Ababa.",
+  "example": "A truck drops off cartons in Bishoftu, picks up produce in Mojo and delivers two orders in Adama. Then it takes a full truckload to Addis Ababa.",
   "pause_route": "Pause truck animation",
   "routes_question": "Which routes do you cover?",
   "routes_answer": "We arrange transport within Ethiopia, including between cities and regions. Availability depends on your route, dates and cargo.",
@@ -50,6 +50,7 @@
   "play_route": "Play truck animation",
   "addis": "Addis Ababa",
   "bishoftu": "Bishoftu",
+  "mojo": "Mojo",
   "adama": "Adama",
   "opening": "Opening chat and quotes",
   "unavailable": "We couldn’t connect to the shipment team. Try again here."

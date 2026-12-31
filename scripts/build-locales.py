@@ -71,6 +71,8 @@ def worker(pages, shared):
                 url += "?v=" + shared["styles_version"]
             elif url == "/broker/site.js":
                 url += "?v=" + shared["script_version"]
+            elif url == "/broker/assets/freight.svg":
+                url += "?v=" + shared["truck_version"]
             assets.append(url)
     return Template(source.decode()).substitute(
         version=version.hexdigest()[:16], pages=json.dumps(list(PAGES)), assets=json.dumps(assets, indent=2)
@@ -82,6 +84,7 @@ def render():
     shared = {
         "styles_version": asset_version("styles.css"),
         "script_version": asset_version("site.js"),
+        "truck_version": asset_version("assets/freight.svg"),
         "language_links": "".join(
             f'<a href="{PATHS[code]}" lang="{code}" hreflang="{code}">{name}</a>'
             for code, name in LANGUAGES.items()

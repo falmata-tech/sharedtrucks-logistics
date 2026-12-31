@@ -1,17 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280">
  <defs>
-  <linearGradient id="body" x2=".27" y2="1">
-   <stop stop-color="#fffef9"/><stop offset=".7" stop-color="#f4f4ec"/><stop offset="1" stop-color="#b4cbd0"/>
-  </linearGradient>
   <linearGradient id="cab" x2=".4" y2="1">
    <stop stop-color="#ffb345"/><stop offset=".58" stop-color="#ff7825"/><stop offset="1" stop-color="#ec4c0f"/>
   </linearGradient>
   <linearGradient id="glass" x2=".4" y2="1">
    <stop stop-color="#061d32"/><stop offset=".73" stop-color="#1c5060"/><stop offset="1" stop-color="#99c3c3"/>
   </linearGradient>
-  <pattern id="ribs" width="13" height="15" patternUnits="userSpaceOnUse">
-   <path stroke="#849dab" d="M0 0v15"/><path stroke="#fff" d="M2 0v15"/>
-  </pattern>
   <pattern id="reflect" width="48" height="10" patternUnits="userSpaceOnUse">
    <path stroke="#fff9d4" stroke-width="7" d="M24 4h19"/>
   </pattern>
@@ -28,15 +22,14 @@
  <path fill="#05192a" d="M44 172h609v61H44z"/>
  <use href="#wheel" x="636" y="213"/>
  <path fill="#466477" d="M32 186h410v10H32zm364 13h97v28h-97Z"/>
- <path fill="#0a2232" d="M8 8 442 4l49 15v170H9Z"/>
- <path fill="url(#body)" d="M14 12 438 8v168H14Z"/>
- <path fill="url(#ribs)" opacity=".29" d="M20 12h414v161H20Z"/>
- <path fill="#fff" d="M14 11 438 8v5L14 17Z"/>
- <path fill="#6b8996" d="m443 10 42 12v146h-42Z"/>
- <path d="M14 140h355l67-39v69H14Z" fill="#10354d"/>
- <path d="M14 150h305l65-26h25l-72 40H14Zm337 14 72-40h14v40Z" fill="#ff7825"/>
- <path d="M14 167h422v10H14Z" fill="url(#reflect)"/>
- <path stroke="#c0c5b9" stroke-width="2" d="M20 16v144m409-145v144"/>
+ <!-- Open stake bed, far side. The near rail sits in front of the cargo. -->
+ <path fill="#071f34" d="M8 146h478v44H8z"/>
+ <path fill="#24516e" d="M8 135h472v16H8z"/>
+ <path fill="#0d314d" d="M10 89h465v6H10zm0 18h465v8H10zm0 17h465v7H10z"/>
+ <path fill="#11314b" d="M8 83h8v77H8zm113 0h8v77h-8zm114 0h8v77h-8zm114 0h8v77h-8zm112 0h8v77h-8z"/>
+ <path fill="#0a2232" d="M462 20h29v169h-29z"/>
+ <path fill="#276080" d="M469 24h13v131h-13z"/>
+ <path d="M14 169h465v10H14Z" fill="url(#reflect)"/>
  <path fill="#f76321" d="M8 183h17v14H8Zm0 17h10v8H8Z"/>
  <path fill="#0b2635" d="M18 192h12v32h12v8H7v-8h11zm50 5h132v42H56Z"/>
  <path fill="#93aab1" d="M245 197h122v35H245zm171-3h86v40h-86Z"/>

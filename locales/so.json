@@ -16,7 +16,7 @@
   "period": ".",
   "matching": "Noo sheeg waxa aad dirayso, halka loo wado iyo goorta aad rabto. Haddii rarku yar yahay, waxaan raadinaynaa rar kale oo isla jidkaas maraya si aad kharashka u wadaagtaan.",
   "loading": "Ma rabtaa gaari kuu gaar ah? Na weydii qiimaha gaariga oo dhan. Labada xaaladoodba, alaabtaadu waxay ku gaari doontaa isla gaarigii lagu raray.",
-  "example": "Gaarigu wuxuu rar la wadaago ku kala dejiyaa Bishoftu iyo Adama, dabadeed rar buuxa ayuu geeyaa Addis Ababa.",
+  "example": "Gaarigu wuxuu kartoonno ku dejiyaa Bishoftu, khudaar ayuu ka qaadaa Mojo, laba rar ayuu ku dejiyaa Adama. Dabadeed rar buuxa ayuu geeyaa Addis Ababa.",
   "pause_route": "Haki muuqaalka gaariga",
   "routes_question": "Jidadkee ayaad ka shaqaysaan?",
   "routes_answer": "Waxaan isku dubbaridnaa gaadiidka u kala goosha magaalooyinka iyo gobollada gudaha Itoobiya. Helitaanka gaari wuxuu ku xiran yahay jidka, taariikhda iyo nooca xamuulka.",
@@ -50,6 +50,7 @@
   "play_route": "Daar muuqaalka gaariga",
   "addis": "Addis Ababa",
   "bishoftu": "Bishoftu",
+  "mojo": "Mojo",
   "adama": "Adama",
   "opening": "Waxaan furaynaa wada hadalka iyo codsiga qiimaha",
   "unavailable": "Xiriir lama samayn karin kooxda xamuulka. Halkan mar kale isku day."

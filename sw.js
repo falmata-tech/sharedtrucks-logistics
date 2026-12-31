@@ -1,10 +1,10 @@
 // Generated with scripts/build-locales.py from public files only.
 const prefix = 'sharedtrucks-public-'
-const version = prefix + 'f4535143fead7e1a'
+const version = prefix + 'd2fe97ec7537c5d6'
 const pages = new Set(["/", "/am/", "/om/", "/so/"])
 const assets = new Set([
-  "/broker/styles.css?v=116e31cfcd",
-  "/broker/site.js?v=420e6dbd3c",
+  "/broker/styles.css?v=d43f65c38d",
+  "/broker/site.js?v=3596003a55",
   "/broker/assets/inter-variable.woff2",
   "/assets/noto-sans-ethiopic.woff",
   "/site.webmanifest",
@@ -16,7 +16,7 @@ const assets = new Set([
   "/broker/assets/icon-512.png",
   "/broker/assets/icon-maskable-512.png",
   "/broker/assets/highlands.svg",
-  "/broker/assets/freight.svg",
+  "/broker/assets/freight.svg?v=a311cc29b7",
   "/broker/assets/favicon.svg",
   "/broker/assets/sharedtrucks-broker-horizontal.svg"
 ])
