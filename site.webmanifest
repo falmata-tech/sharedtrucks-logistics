@@ -7,6 +7,20 @@
   "short_name": "SharedTrucks",
   "description": "We match shipments with available truck space within and between regions of Ethiopia. Shared and full truckload freight, from pickup to delivery.",
   "display": "standalone",
+  "shortcuts": [
+    {
+      "name": "Chat and quotes",
+      "url": "/#shipment"
+    },
+    {
+      "name": "Services",
+      "url": "/#services"
+    },
+    {
+      "name": "Contact us",
+      "url": "/#offices"
+    }
+  ],
   "theme_color": "#fffaf0",
   "background_color": "#fffaf0",
   "icons": [

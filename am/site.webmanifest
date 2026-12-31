@@ -7,6 +7,20 @@
   "short_name": "SharedTrucks",
   "description": "በመላው ኢትዮጵያ መረጃቸውን ያጣራናቸው አጓጓዦች በመኪናቸው ላይ ያለውን ክፍት ቦታ በኢንተርኔት ያሳውቁናል። ጭነትዎ ወደሚሄድበት አቅጣጫ የሚጓዝ መኪና እናገኝልዎታለን። ወጪውን ከሌሎች ጋር ይጋራሉ።",
   "display": "standalone",
+  "shortcuts": [
+    {
+      "name": "ውይይትና ዋጋ",
+      "url": "/am/#shipment"
+    },
+    {
+      "name": "አገልግሎቶች",
+      "url": "/am/#services"
+    },
+    {
+      "name": "ያግኙን",
+      "url": "/am/#offices"
+    }
+  ],
   "theme_color": "#fffaf0",
   "background_color": "#fffaf0",
   "icons": [

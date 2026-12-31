@@ -7,6 +7,20 @@
   "short_name": "SharedTrucks",
   "description": "Gaadiidleyda aan hubinnay ee ku kala sugan Itoobiya waxay internetka noogu soo sheegaan booska uga bannaan baabuurtooda. Waxaan kuu raadinnaa gaari u socda dhanka aad alaabta u dirayso. Kharashka waxaad la wadaagaysaa dadka kale.",
   "display": "standalone",
+  "shortcuts": [
+    {
+      "name": "Sheeko iyo qiime",
+      "url": "/so/#shipment"
+    },
+    {
+      "name": "Adeegyada",
+      "url": "/so/#services"
+    },
+    {
+      "name": "Nala xiriir",
+      "url": "/so/#offices"
+    }
+  ],
   "theme_color": "#fffaf0",
   "background_color": "#fffaf0",
   "icons": [

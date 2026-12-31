@@ -18,7 +18,7 @@
   "shipper_link": "La hadal SharedTrucks",
   "journey": "Hal gaari, alaab kala duwan",
   "period": ".",
-  "matching": "Dadka alaabta dira iyo kuwa guddooma waxay gaadiid ka codsadaan CargoChatter. Gaadiidleydu waxay Loadgistic ku sheegaan halka ay u socdaan iyo booska u bannaan. Waxaan eegnaa taariikhda safarka, culayska iyo nooca alaabta si aan u kala dooranno waxa isla safri kara.",
+  "matching": "Noo sheeg waxa aad dirayso, halka aad u dirayso iyo goorta la rabo. Waxaan eegnaa inta boos ee rarku u baahan yahay, culayskiisa iyo sida loo ilaalinayo si aan u dooranno rarka isla safri kara.",
   "delivery": "Isla gaarigii ayaa alaabtaada gaarsiinaya meeshii aad u dirtay",
   "loading": "Waxaan u kala hormarinnaa rarista sida alaabta loo kala dejin doono. Alaabtaadu gaariga ayay saarnaanaysaa ilaa ay ka gaarto meeshii loogu talagalay. Inta jidka lagu jiro laguma dejiyo xarun xamuul lagu ururiyo.",
   "example": "Safarka gaari la wadaago",
@@ -48,11 +48,11 @@
   "terms_question": "Maxaan ku heshiinnaa ka hor inta aan alaabta la qaadin?",
   "terms_answer": "Heshiiska aan internetka ku galno waxaan ku caddeynnaa qiimaha, goorta iyo halka alaabta laga qaadayo iyo halka la geynayo, iyo qof walba waxa uu qabanayo. Waxaan kuu diyaarin karnaa dad alaabta rara iyo kuwo dejiya.",
   "tracking_question": "Ma arki karaa halka uu xamuulkaygu marayo?",
-  "tracking_answer": "Haddii gaadiidluhu oggolaado, waxaa arki kara oo keliya diraha iyo qofka alaabta guddoomaya marka la hubiyo aqoonsigooda. Mar kasta oo la eego, waxaa la diiwaangeliyaa qofka eegay iyo waqtiga uu eegay.",
+  "tracking_answer": "Haddii rarka la raaci karo, waxaan kuugu soo diraynaa xiriiriye wada sheekaysiga rarka. Si aad mar kale u hesho, fur “Rarkaaga” oo dooro shixnadda.",
   "produce_question": "Khudaar iyo miro cusub ma la raacin karaa alaab kale?",
   "produce_answer": "Waxaan marka hore eegnaa muddada safarka, heerkulka ku habboon dalagga, sida loo xirxiray iyo nooca alaabta kale ee gaariga saaran.",
   "support_question": "Maxaan sameeyaa haddii dhibaato timaaddo?",
-  "support_intro": "Lambarka xamuulka iyo waxa dhacay noogu soo dir CargoChatter ama ",
+  "support_intro": "Wixii dhacay noogu sheeg wada sheekaysiga rarka ama ",
   "support_query": "subject=Caawimo%20xamuul",
   "support_link": "iimayl",
   "support_end": ". Waxaan la hadalnaa darawalka, diraha iyo qofka alaabta guddoomaya si aan xal u helno. Haddii la xallin waayo, waxaan arrinta u gudbinnaa qofka masuulka ka ah.",
@@ -70,5 +70,6 @@
   "offline": "Internet ma jiro. Dib ugu xir internetka si aad u wada hadasho ama qiime u codsato. Adeegyadeenna hoos ayaad ka akhrisan kartaa.",
   "retry": "Isku day mar kale",
   "update": "Cusboonaysiin ayaa diyaar ah. Kaydi shaqadaada ka hor intaadan bogga dib u furin.",
-  "refresh": "Dib u fur"
+  "refresh": "Dib u fur",
+  "shortcut": "Sheeko iyo qiime"
 }

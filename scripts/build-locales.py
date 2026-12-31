@@ -35,11 +35,16 @@ def sitemap():
     )
 
 
-def manifest(lang, path, description):
+def manifest(lang, path, copy):
     return json.dumps({
         "id": "/", "scope": "/", "start_url": path, "lang": lang,
         "name": "SharedTrucks Freight Broker PLC", "short_name": "SharedTrucks",
-        "description": description, "display": "standalone",
+        "description": copy["description"], "display": "standalone",
+        "shortcuts": [
+            {"name": copy[key], "url": path + "#" + section}
+            for key, section in (("shortcut", "shipment"), ("nav_services", "services"),
+                                 ("nav_offices", "offices"))
+        ],
         "theme_color": "#fffaf0", "background_color": "#fffaf0",
         "icons": [
             {"src": f"/broker/assets/icon-{name}.png", "sizes": f"{size}x{size}",
@@ -103,7 +108,7 @@ def render():
             f'<option lang="{code}" value="{PATHS[code]}"{" selected" if code == lang else ""}>{name}</option>'
             for code, name in LANGUAGES.items()
         )
-        pages[path[1:] + "site.webmanifest"] = manifest(lang, path, copy["description"])
+        pages[path[1:] + "site.webmanifest"] = manifest(lang, path, copy)
         pages[path[1:] + "index.html"] = template.substitute(
             {key: escape(value) for key, value in copy.items()},
             **shared, path=path, lang=lang, lang_code=lang.upper(), canonical=URLS[lang], options=options,

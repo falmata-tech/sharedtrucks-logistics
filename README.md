@@ -12,7 +12,7 @@ Before publishing, verify that CargoChatter serves the loader and full-page work
 
 ## Install and work offline
 
-The header’s download button opens an install guide. A supported browser can offer a native install prompt. On iPhone or iPad, open the site in Safari, choose **Share → Add to Home Screen**, enable **Open as Web App** if offered, and tap **Add**. All four manifests share the app ID `/` and open the locale used at installation. Save guest conversations before changing browsers or opening a new app context.
+The header’s download button opens an install guide. A supported browser can offer a native install prompt. On iPhone or iPad, open the site in Safari, choose **Share → Add to Home Screen**, enable **Open as Web App** if offered, and tap **Add**. All four manifests share the app ID `/` and open the locale used at installation. On supported devices, the installed icon also offers shortcuts to chat and quotes, services and office contacts in that language. Save guest conversations before changing browsers or opening a new app context.
 
 After a successful online visit, the service worker provides the four public homepages and their static assets offline. Chat, quotes, sign-in, shipment information and Loadgistic require a connection. The host never queues work. The worker uses an explicit list from `scripts/public_files.py`, with versioned CSS and JavaScript URLs. It caches only the initial anonymous requests. It never stores responses from browsing, the widget, APIs, or private and signed URLs. Keep the public URLs free of personalized responses.
 

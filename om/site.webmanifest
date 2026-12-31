@@ -7,6 +7,20 @@
   "short_name": "SharedTrucks",
   "description": "Geejjibdoonni nuti odeeffannoo isaanii mirkaneessine guutuu Itoophiyaa keessaa bakka duwwaa qaban karaa interneetii nutti beeksisu. Konkolaataa gara isin barbaaddanitti deemu isiniif barbaanna. Baasii geejjibaa warra kaan waliin qooddattu.",
   "display": "standalone",
+  "shortcuts": [
+    {
+      "name": "Marii fi gatii",
+      "url": "/om/#shipment"
+    },
+    {
+      "name": "Tajaajila",
+      "url": "/om/#services"
+    },
+    {
+      "name": "Nu qunnamaa",
+      "url": "/om/#offices"
+    }
+  ],
   "theme_color": "#fffaf0",
   "background_color": "#fffaf0",
   "icons": [

@@ -74,6 +74,13 @@ class BrokerSite(unittest.TestCase):
                 self.assertEqual(manifest["id"], "/")
                 self.assertEqual(manifest["scope"], "/")
                 self.assertEqual(manifest["start_url"], path)
+                actions = manifest["shortcuts"]
+                self.assertEqual([action["url"] for action in actions],
+                                 [path + "#" + part for part in ("shipment", "services", "offices")])
+                markup = (ROOT / PAGES[path]).read_text(encoding="utf-8")
+                for action in actions:
+                    self.assertTrue(action["name"].strip())
+                    self.assertIn('id="' + action["url"].split("#")[1] + '"', markup)
                 self.assertEqual(manifest["lang"], lang)
                 self.assertEqual(manifest["display"], "standalone")
                 self.assertEqual({(icon["purpose"], icon["sizes"]) for icon in manifest["icons"]}, {

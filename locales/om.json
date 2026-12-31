@@ -18,7 +18,7 @@
   "shipper_link": "SharedTrucks waliin haasa’aa",
   "journey": "Fe’umsa namoota hedduu konkolaataa tokkoon",
   "period": ".",
-  "matching": "Warri meeshaa erganis ta’e warri fudhatan karaa CargoChatter geejjiba gaafatu. Geejjibdoonni immoo karaa itti deemanii fi bakka duwwaa qaban Loadgistic irratti beeksisu. Nuti guyyaa imalaa, ulfaatinaa fi gosa meeshaa ilaallee kanneen waliin fe’amuu danda’an filanna.",
+  "matching": "Maal akka ergitan, eessaa gara eessaatti akka geessamuu qabuu fi yoom akka isin barbaachisu nutti himaa. Hamma, ulfaatinaa fi akkaataa qabinsa meeshaa ilaallee fe’umsa waliin geeffamuu danda’u filanna.",
   "delivery": "Bakka ka’umsaa hanga ga’umsaatti konkolaataa tokkoon",
   "loading": "Meeshaan kam dursee akka bu’u ilaallee tartiiba fe’umsaa karoorfanna. Meeshaan keessan karaa irratti buufata fe’umsa walitti qabutti osoo hin bu’in bakka itti ergitan ga’a.",
   "example": "Fe’umsa waliin geejjibuu",
@@ -48,11 +48,11 @@
   "terms_question": "Meeshaan osoo hin fe’amin dura maal irratti walii galla?",
   "terms_answer": "Gatii, bakka fi yeroo itti fe’amuufi itti bu’u, akkasumas hojii tokkoon tokkoon namaa waliigaltee interneetii irratti galmeessina. Namoota meeshaa fe’anii fi buusanis bakka lamaanitti qindeessuu dandeenya.",
   "tracking_question": "Fe’umsi koo eessa akka ga’e ilaaluu nan danda’aa?",
-  "tracking_answer": "Yoo geejjibaan hayyame, nama ergee fi nama fudhatu keessaa warra eenyummaan isaanii mirkanaa’e qofatu ilaaluu danda’a. Eenyu yoom akka ilaale ni galmaa’a.",
+  "tracking_answer": "Fe’umsa hordofuun yoo danda’ame, geessituu karaa marii fe’umsaa isiniif ergina. Deebitanii argachuuf «Fe’umsa kee» banaatii fe’umsa sana filadhaa.",
   "produce_question": "Kuduraa fi muduraan meeshaa biraa waliin fe’amuu danda’aa?",
   "produce_answer": "Yeroo imalli fudhatu, ho’a oomishaaf mijatu, akkaataa itti saamsamee fi meeshaa biraa waliin fe’amu ilaallee murteessina.",
   "support_question": "Rakkoon yoo uumame maal godhu?",
-  "support_intro": "Lakkoofsa fe’umsa keessanii fi rakkoo uumame karaa CargoChatter ykn ",
+  "support_intro": "Rakkoo mudate marii fe’umsaa keessatti nuuf barreessaa ykn ",
   "support_query": "subject=Gargaarsa%20fe%E2%80%99umsaa",
   "support_link": "imeeliitiin",
   "support_end": " nu beeksisaa. Konkolaachisaa, nama ergee fi nama fudhatu waliin mari’annee furmaata barbaanna. Yoo furamuu baate, itti gaafatamaatti dabarsina.",
@@ -70,5 +70,6 @@
   "offline": "Interneetiin hin jiru. Haasa’uu fi gatii gaafachuuf deebi’aa wal qunnamaa. Waa’ee tajaajila keenyaa armaan gaditti dubbisuu dandeessu.",
   "retry": "Irra deebi’aa yaalaa",
   "update": "Fooyya’iinsi qophaa’eera. Fuula haaromsuu dura hojii keessan ol kaa’aa.",
-  "refresh": "Haaromsi"
+  "refresh": "Haaromsi",
+  "shortcut": "Marii fi gatii"
 }
