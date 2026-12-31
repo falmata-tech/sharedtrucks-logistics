@@ -197,12 +197,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nav').classList.
 
 document.addEventListener('click',e=>{if(!e.target.closest('header'))toggle(false)})
 $('header').addEventListener('focusout',e=>{if(e.relatedTarget&&!$('header').contains(e.relatedTarget))toggle(false)})
-matchMedia('(max-width:840px)').addEventListener('change',()=>toggle(false))
+matchMedia('(max-width:1060px)').addEventListener('change',()=>toggle(false))
 
 const languagePicker=$('.language select')
 languagePicker.addEventListener('change',()=>{
  const current=[...document.querySelectorAll('main section[id]')].filter(s=>s.getBoundingClientRect().top<innerHeight*.35).pop()
- const target=current?'#'+current.id:(location.hash==='#top'?'':location.hash)
+ const target=current?'#'+current.id:(location.hash==='#shipment'?'#shipment':'')
  location.assign(languagePicker.value+target)
 })
 addEventListener('pageshow',()=>languagePicker.value=location.pathname.replace('index.html',''))

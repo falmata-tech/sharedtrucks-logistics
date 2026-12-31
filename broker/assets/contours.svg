@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 500" preserveAspectRatio="none" fill="none">
+  <defs>
+    <path id="ridge" d="M-120 460C39 387 166 536 330 463S521 472 635 372 671 107 829 63 986 29 1058 -80L1136 -220M1170 566C1303 438 1391 517 1530 347"/>
+    <g id="slope">
+      <use href="#ridge"/>
+      <use href="#ridge" x="21" y="18"/>
+      <use href="#ridge" x="42" y="36"/>
+      <use href="#ridge" x="63" y="54"/>
+    </g>
+  </defs>
+  <g stroke="#8ab7d8" stroke-opacity=".115">
+    <use href="#slope"/>
+    <use href="#slope" x="84" y="72"/>
+    <use href="#slope" x="168" y="144"/>
+  </g>
+</svg>

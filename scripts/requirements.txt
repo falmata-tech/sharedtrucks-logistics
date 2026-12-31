@@ -1,1 +1,1 @@
-lxml>=5,<7
+# The locale builder and local preview use only the Python standard library.
