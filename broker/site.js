@@ -179,32 +179,10 @@ function initWorkspace() {
 }
 initWorkspace()
 
-async function enableOfflinePages() {
-  const workers = navigator.serviceWorker
-  const registration = await workers.register('/sw.js', { updateViaCache: 'none' })
-  const notice = $('#update')
-  let requested = false
-  function checkForUpdate() {
-    notice.hidden = !(navigator.onLine && registration.waiting && workers.controller)
-  }
-  checkForUpdate()
-  addEventListener('online', checkForUpdate)
-  addEventListener('offline', checkForUpdate)
-  registration.addEventListener('updatefound', () => {
-    registration.installing?.addEventListener('statechange', checkForUpdate)
-  })
-  $('#update button').onclick = () => {
-    if (!navigator.onLine || !registration.waiting) return checkForUpdate()
-    requested = true
-    registration.waiting.postMessage('activate-update')
-  }
-  workers.addEventListener('controllerchange', () => {
-    if (requested) location.reload()
-    else checkForUpdate()
-  })
-}
+// Let a new version wait until the last tab closes. Changing versions must
+// never interrupt a conversation, a recording or an upload.
 if ('serviceWorker' in navigator && window.isSecureContext) {
-  enableOfflinePages().catch(() => {
+  navigator.serviceWorker.register('/sw.js', {updateViaCache: 'none'}).catch(() => {
     // Private browsing or a failed precache must not block online requests.
     install.hidden = true
   })

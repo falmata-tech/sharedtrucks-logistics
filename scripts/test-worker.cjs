@@ -49,13 +49,14 @@ function worker() {
   }
   function dispatch(type, data) {
     let task
+    if (type === 'message' && !listeners.message) return
     listeners[type]({data, waitUntil(result) { task = result }})
     return task
   }
   return {state, request, dispatch}
 }
 
-test('only anonymous public files are installed and updates wait for consent', async () => {
+test('only public assets are installed and old tabs cannot force activation', async () => {
   const {state, dispatch} = worker()
   await dispatch('install')
   assert.ok(state.files.length)
@@ -68,7 +69,7 @@ test('only anonymous public files are installed and updates wait for consent', a
   await dispatch('message', 'unknown')
   assert.equal(state.activated, false)
   await dispatch('message', 'activate-update')
-  assert.equal(state.activated, true)
+  assert.equal(state.activated, false)
   await dispatch('activate')
   assert.equal(state.claimed, true)
   assert.deepEqual(state.deleted, ['sharedtrucks-public-prior'])

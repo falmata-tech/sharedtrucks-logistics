@@ -1,10 +1,10 @@
 // Generated with scripts/build-locales.py from public files only.
 const prefix = 'sharedtrucks-public-'
-const version = prefix + '42de810ea8c9c6c1'
+const version = prefix + '65e6b4400cdb4f1d'
 const pages = new Set(["/", "/am/", "/om/", "/so/"])
 const assets = new Set([
-  "/broker/styles.css?v=cc2de6fa4b",
-  "/broker/site.js?v=7e0d85c1be",
+  "/broker/styles.css?v=4bc705b152",
+  "/broker/site.js?v=4941d9e04a",
   "/broker/assets/inter-variable.woff2",
   "/assets/noto-sans-ethiopic.woff",
   "/site.webmanifest",
@@ -27,10 +27,6 @@ self.addEventListener('install', event => {
     credentials: 'omit', redirect: 'error', cache: 'reload', mode: 'same-origin'
   }))
   event.waitUntil(caches.open(version).then(cache => cache.addAll(files)))
-})
-
-self.addEventListener('message', event => {
-  if (event.data === 'activate-update') event.waitUntil(self.skipWaiting())
 })
 
 self.addEventListener('activate', event => {

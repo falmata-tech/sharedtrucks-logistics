@@ -5,7 +5,7 @@
   "lang": "so",
   "name": "SharedTrucks Freight Broker PLC",
   "short_name": "SharedTrucks",
-  "description": "Gaari la wadaag dad kale ama mid kuu gaar ah ku dir alaabtaada gudaha Itoobiya. SharedTrucks waxay kuu qorshaysaa safarka, qiimahana kaagala gorgortantaa gaadiidley la hubiyey.",
+  "description": "Dalbo qiimaha gaari la wadaago ama mid kuu gaar ah gudaha Itoobiya. SharedTrucks waxay isku dubbariddaa xamuulka si loo yareeyo safarrada madhan iyo kharashka raridda.",
   "display": "standalone",
   "shortcuts": [
     {
@@ -17,8 +17,8 @@
       "url": "/so/#services"
     },
     {
-      "name": "Nala xiriir",
-      "url": "/so/#offices"
+      "name": "Su’aalo",
+      "url": "/so/#faq"
     }
   ],
   "theme_color": "#fffaf0",

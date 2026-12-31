@@ -5,7 +5,7 @@
   "lang": "om",
   "name": "SharedTrucks Freight Broker PLC",
   "short_name": "SharedTrucks",
-  "description": "Itoophiyaa keessatti meeshaa erguuf konkolaataa qooddadhaa ykn kophaa keessan qabsiisaa. SharedTrucks geejjibaa mirkanaa’e isiniif barbaada, imala qindeessa, gatii irratti isiniif mari’ata.",
+  "description": "Itoophiyaa keessatti fe’umsa waliiniif ykn konkolaataa guutuuf gatii gaafadhaa. SharedTrucks geejjibdoota mirkanaa’an waliin hojjechuudhaan imala duwwaa fi baasii geejjibaa hir’isuuf gargaara.",
   "display": "standalone",
   "shortcuts": [
     {
@@ -13,12 +13,12 @@
       "url": "/om/#shipment"
     },
     {
-      "name": "Tajaajila",
+      "name": "Tajaajiloota",
       "url": "/om/#services"
     },
     {
-      "name": "Nu qunnamaa",
-      "url": "/om/#offices"
+      "name": "Gaaffii fi deebii",
+      "url": "/om/#faq"
     }
   ],
   "theme_color": "#fffaf0",

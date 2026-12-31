@@ -46,8 +46,8 @@ class BrokerSite(unittest.TestCase):
                 self.assertEqual(len(page.select("link", rel="apple-touch-icon", href="/apple-touch-icon.png")), 1)
                 self.assertEqual(len(page.select("dialog", id="install-guide")), 1)
                 self.assertEqual(len(page.select("aside", id="offline", hidden=None)), 1)
-                self.assertEqual(len(page.select("aside", id="update", hidden=None)), 1)
-                self.assertLess(source.index('<footer'), source.index('id="update"'))
+                self.assertNotIn('id="update"', source)
+                self.assertLess(source.index('id="shipment"'), source.index('id="vision"'))
                 self.assertNotIn("localhost", source)
                 self.assertNotIn("/shippers?browse", source)
                 self.assertNotIn("web3forms", source.lower())
@@ -55,13 +55,16 @@ class BrokerSite(unittest.TestCase):
                 self.assertEqual(len(page.select("div", id="shipment", **{
                     "data-cargochatter": "sharedtrucks", "data-language": lang,
                 })), 1)
-                self.assertEqual(len(page.select("a", href="#shipment")), 1)
+                self.assertNotRegex(source.lower(), r"mailto:|[\w.+-]+@[\w.-]+\.[a-z]+")
+                for tag in ("nav", "footer"):
+                    part = source.split("<" + tag, 1)[1].split("</" + tag + ">", 1)[0]
+                    self.assertEqual(len(Page(part).select("a", href="#shipment")), 1)
                 self.assertEqual(len(page.select("button", **{"data-cc-retry": None})), 1)
                 for link in page.select("a"):
                     self.assertNotRegex(link["href"], r"cargochatter|loadgistic")
                 self.assertNotIn("loadgistic", source.lower())
                 self.assertNotIn('id="network"', source)
-                self.assertEqual(len(page.select("section")), 3)
+                self.assertEqual(len(page.select("section")), 4)
                 self.assertEqual(len(page.select("button", id="playRoute")), 1)
                 self.assertLess(source.index('id="playRoute"'), source.index('id="shipment"'))
                 animation = page.select("svg", id="transfer")[0]
@@ -94,12 +97,16 @@ class BrokerSite(unittest.TestCase):
                 image = urlsplit(preview["og:image"])
                 self.assertEqual((image.scheme, image.netloc), ("https", "sharedtrucks.com"))
                 self.assertEqual(ASSETS[image.path], "image/png")
-                services, faq = unescape(source).split('<section id="services">')[1].split('<section id="faq">')
-                self.assertNotEqual(copy["shared_title"], copy["full_title"])
-                for option in ("shared", "full"):
-                    self.assertIn(copy[option + "_title"], services)
-                    self.assertIn(copy[option + "_body"], services)
-                for question in ("choice", "quote", "transfer", "tracking"):
+                vision, below = unescape(source).split('<section id="vision"')[1].split('<section id="services">')
+                services, faq = below.split('<section id="faq">')
+                for field in ("nav_vision", "vision_title", "business", "transporter", "region_goal"):
+                    self.assertIn(copy[field], vision)
+                for field in ("nav_services", "shared_title", "shared_body", "full_title", "full_body", "start_intro"):
+                    self.assertIn(copy[field], services)
+                self.assertIn(f'href="#shipment">{copy["start_link"]}', services)
+                self.assertEqual(manifest["shortcuts"][1]["name"], copy["nav_services"])
+                self.assertIn('href="#shipment"', faq)
+                for question in ("choice", "quote", "transfer", "tracking", "support"):
                     self.assertIn(f'<summary>{copy[question + "_question"]}</summary>', faq)
                     self.assertIn(copy[question + "_answer"], faq)
 
@@ -113,7 +120,7 @@ class BrokerSite(unittest.TestCase):
                 self.assertEqual(manifest["start_url"], path)
                 actions = manifest["shortcuts"]
                 self.assertEqual([action["url"] for action in actions],
-                                 [path + "#" + part for part in ("shipment", "services", "offices")])
+                                 [path + "#" + part for part in ("shipment", "services", "faq")])
                 markup = (ROOT / PAGES[path]).read_text(encoding="utf-8")
                 for action in actions:
                     self.assertTrue(action["name"].strip())

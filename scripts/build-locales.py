@@ -43,7 +43,7 @@ def manifest(lang, path, copy):
         "shortcuts": [
             {"name": copy[key], "url": path + "#" + section}
             for key, section in (("shortcut", "shipment"), ("nav_services", "services"),
-                                 ("nav_offices", "offices"))
+                                 ("nav_faq", "faq"))
         ],
         "theme_color": "#fffaf0", "background_color": "#fffaf0",
         "icons": [

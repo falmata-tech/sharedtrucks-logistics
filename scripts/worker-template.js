@@ -12,10 +12,6 @@ self.addEventListener('install', event => {
   event.waitUntil(caches.open(version).then(cache => cache.addAll(files)))
 })
 
-self.addEventListener('message', event => {
-  if (event.data === 'activate-update') event.waitUntil(self.skipWaiting())
-})
-
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const keys = await caches.keys()
