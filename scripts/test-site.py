@@ -53,8 +53,15 @@ class BrokerSite(unittest.TestCase):
                     "data-cargochatter": "sharedtrucks", "data-language": lang,
                 })), 1)
                 self.assertEqual(len(page.select("a", href="#shipment")), 1)
-                fallback = "https://cargochatter.com/widget/sharedtrucks?lang=" + lang
-                self.assertEqual(len(page.select("a", href=fallback)), 1)
+                self.assertEqual(len(page.select("button", **{"data-cc-retry": None})), 1)
+                for link in page.select("a"):
+                    self.assertNotRegex(link["href"], r"cargochatter|loadgistic")
+                self.assertNotIn("loadgistic", source.lower())
+                self.assertNotIn('id="network"', source)
+                self.assertEqual(len(page.select("section")), 3)
+                self.assertEqual(len(page.select("button", id="playRoute")), 1)
+                self.assertLess(source.index('id="playRoute"'), source.index('id="shipment"'))
+                self.assertTrue(page.select("svg", id="transfer")[0]["data-bishoftu"])
                 self.assertLess(source.index('id="shipment"'), source.index('id="journey"'))
                 ids = [attrs["id"] for _, attrs in page.tags if "id" in attrs]
                 self.assertEqual(len(ids), len(set(ids)))

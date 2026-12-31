@@ -5,7 +5,7 @@
   "lang": "am",
   "name": "SharedTrucks Freight Broker PLC",
   "short_name": "SharedTrucks",
-  "description": "በመላው ኢትዮጵያ መረጃቸውን ያጣራናቸው አጓጓዦች በመኪናቸው ላይ ያለውን ክፍት ቦታ በኢንተርኔት ያሳውቁናል። ጭነትዎ ወደሚሄድበት አቅጣጫ የሚጓዝ መኪና እናገኝልዎታለን። ወጪውን ከሌሎች ጋር ይጋራሉ።",
+  "description": "በኢትዮጵያ ውስጥ ዕቃ ለመላክ ወደ አንድ አቅጣጫ ከሚሄዱ ሌሎች ጭነቶች ጋር መኪና ይጋሩ ወይም መኪናውን ለብቻዎ ይያዙ። ከSharedTrucks ቡድን ጋር ይወያዩ ወይም ዋጋ ይጠይቁ።",
   "display": "standalone",
   "shortcuts": [
     {

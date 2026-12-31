@@ -50,7 +50,7 @@ svg { width: 100% }
 h1, h2, h3, p { margin: 0; text-wrap: pretty }
 h1, h2, h3 { letter-spacing: -.023em; line-height: 1.06; text-wrap: balance; font-weight: 730 }
 h2 { font-size: clamp(32px, 4vw, 52px) }
-h2 span, .cta span { color: var(--orange) }
+h2 span { color: var(--orange) }
 h3 { font-size: clamp(21px, 2vw, 26px); letter-spacing: -.02em; line-height: 1.2; margin-bottom: 10px }
 p { font-size: clamp(16px, 1.3vw, 18px); line-height: 1.6; color: #39576b; max-width: 52ch }
 :lang(am):is(h1, h2, h3, summary) { letter-spacing: 0; line-height: 1.3 }
@@ -70,7 +70,7 @@ p:lang(am) { line-height: 1.75 }
 
 /* The install and language controls are always reachable outside the menu. */
 header { position: relative; z-index: 2; background: var(--paper); padding-top: env(safe-area-inset-top) }
-header .wrap, nav, .language, .install, .controls, .lane, footer, .notice {
+header .wrap, nav, .language, .install, footer, .notice {
   display: flex;
   align-items: center;
 }
@@ -80,7 +80,7 @@ nav { gap: clamp(16px, 2vw, 30px); font-size: 14px; margin-right: auto }
 nav a { padding-block: 14px }
 nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px }
 .menu { display: none }
-header svg, .region svg, #shipment > a svg {
+header svg, .region svg, .recovery svg {
   width: 19px;
   fill: none;
   stroke: currentColor;
@@ -157,10 +157,38 @@ h1 span { display: block; color: var(--rust) }
   height: clamp(210px, 23.75vw, 418px);
   margin-left: calc((var(--page) - 100vw) / 2);
   position: relative;
-  z-index: -1;
+  z-index: 0;
+}
+.landscape { pointer-events: none; position: absolute; inset: 0; overflow: clip }
+.road {
+  position: absolute;
+  inset: 0;
+  height: 100%;
   background: url(assets/highlands.svg) center bottom / 100% 100% no-repeat;
 }
-.truck { position: absolute; left: calc(50% - var(--page) * .43); bottom: 16%; width: min(34%, 520px) }
+#rig { position: relative }
+#depot, #transfer { position: absolute; inset: 0; overflow: visible; height: 100% }
+#depot svg { overflow: visible }
+#playRoute {
+  position: absolute;
+  right: 50%;
+  bottom: 3%;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+#playRoute svg {
+  width: 30px;
+  padding: 6px;
+  border-radius: 50%;
+  background: var(--paper);
+  fill: currentColor;
+  box-shadow: 0 2px 5px #09274130;
+}
+#playRoute:hover svg { background: white }
+#playRoute:focus-visible { outline-color: white; border-radius: 50% }
+.truck { position: absolute; left: max(10%, calc(50% - var(--page) * .43)); bottom: 16%; width: min(34%, 520px) }
 .livery { position: absolute; left: 8%; width: 46%; top: 19% }
 .desk { position: relative; padding-block: clamp(40px, 5vw, 86px) }
 #shipment {
@@ -169,21 +197,31 @@ h1 span { display: block; color: var(--rust) }
   box-shadow: 0 2px 6px #082f500a, 0 22px 60px -12px #102e4345, 0 0 0 1px #183c5417;
 }
 #shipment iframe { display: block; border-radius: inherit }
-#shipment > a {
-  display: flex;
-  flex-direction: column;
+.no-js { display: block; padding: 28px }
+.placeholder {
+  min-height: 390px;
+  padding: clamp(16px,2vw,24px);
+  display: grid;
   align-items: center;
-  justify-content: center;
-  min-height: 360px;
-  gap: 20px;
-  padding: 24px;
-  text-align: center;
-  font-size: clamp(19px, 1.5vw, 23px);
-  line-height: 1.35;
 }
-#shipment > a svg { width: 46px; color: var(--rust) }
-#shipment > a span { max-width: 24ch; text-wrap: balance }
-#shipment > a small { font-size: 15px; text-decoration: underline; text-underline-offset: 4px }
+.skeleton { display: grid; gap: 15px }
+.skeleton i { background: #edf2f6; block-size: 68px; border-radius: 13px }
+.skeleton i:first-child { width: 58%; height: 36px; margin-bottom: 24px }
+.skeleton i:nth-child(2) { width: 44%; height: 19px; margin-bottom: 3px }
+.skeleton i:last-child { height: 50px; margin-block: 4px 12px }
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton i { animation: pulse 1.4s ease-in-out alternate infinite }
+  @keyframes pulse { to { background-color: #e0eaf1 } }
+}
+.recovery { display: none; text-align: center; justify-items: center; gap: 16px }
+.recovery strong { font-size: 1.25rem }
+.recovery p { max-width: 32ch; font-size: 1rem }
+.recovery svg { width: 18px }
+#shipment:is([data-failed], [data-offline]) .skeleton,
+#shipment:not([data-offline]) .disconnected, #shipment[data-offline] .unavailable { display: none }
+#shipment:is([data-failed], [data-offline]) .recovery { display: grid }
+.cta { display: inline-flex; align-items: center; padding: 12px 18px; gap: 10px; border-radius: 12px; background: var(--navy); color: white }
+.cta:hover { background: #175482; color: white }
 .notice {
   gap: 16px;
   padding: 14px 18px;
@@ -196,8 +234,6 @@ h1 span { display: block; color: var(--rust) }
   margin: 14px 0;
 }
 .notice button { flex: none; max-width: 38%; text-decoration: underline; text-underline-offset: 3px }
-#offline { margin-top: 0 }
-#offline:not([hidden]) + #shipment > a { min-height: 190px; font-size: 17px; gap: 12px }
 dialog {
   width: min(425px, 92vw);
   max-height: 85dvh;
@@ -214,54 +250,18 @@ dialog h2 { font-size: 28px; margin-top: 18px }
 dialog p { margin-top: 12px; font-size: 16px }
 dialog form div { display: flex; align-items: center; justify-content: flex-end; gap: 22px; margin-top: 20px }
 
-/* Route example, freight choices, and the broker network. */
-.journey, .intro, .choices, .paths, #faq .wrap {
+/* Keep the entire explanation and FAQ in one row on wider screens. */
+.information {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: center;
+  grid-template-columns: minmax(0, 45%) minmax(0, 49%);
   gap: 6%;
+  padding-block: clamp(34px, 5vw, 68px);
 }
-.journey, .services, #network, #faq { padding-block: clamp(54px, 6vw, 92px) }
-.journey h2, #offices h2 { margin-bottom: 20px }
-.journey h3 { margin-top: 26px }
-.route { background: #eef5f6; border-radius: 24px; overflow: hidden }
-.controls { justify-content: space-between; padding: 12px 5%; gap: 12px }
-.controls strong { font-weight: 625; line-height: 1.4 }
-.controls button { background: white; border-radius: 50%; font: 16px Arial, sans-serif; width: 44px; flex-shrink: 0 }
-.services { background: var(--navy); color: white }
-.services p { color: #d4e3ee }
-.choices { align-items: start; padding-block: 36px; margin-block: 34px; border-block: 1px solid #ffffff40 }
-.choices article { display: grid; grid-template-columns: 34% 61%; gap: 5%; align-items: center }
-.choices p, .lane p, .paths p { font-size: 16px }
-.lane { justify-content: space-between; gap: 24px }
-.lane h3 { font-size: 22px; margin-bottom: 6px }
-.lane p { max-width: 70ch }
-.lane a { border: 1px solid #abc6db; border-radius: 12px; padding: 14px 18px; max-width: 36%; text-align: center; flex-shrink: 0 }
-.lane span { color: #ff9b52; margin-left: 13px }
-.lane a:hover { background: #17476e; color: white }
-
-.paths { align-items: stretch; gap: 24px; margin-top: 40px }
-.paths article {
-  --pad: clamp(25px, 3vw, 40px);
-  border: 1px solid var(--rule);
-  border-radius: 22px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 0 var(--pad) 32px;
-}
-.art { background: #f0f7f9; border-radius: 22px 22px 0 0; align-self: stretch; margin: 0 calc(-1 * var(--pad)) 26px; padding: 16px }
-.art svg { max-width: 315px; margin: auto }
-.paths p { max-width: 56ch; margin-bottom: 22px }
-.cta { display: inline-flex; align-items: center; margin-top: auto; padding: 14px 19px; gap: 18px; border-radius: 12px; background: var(--navy); color: white }
-.cta span { font-size: 20px }
-.cta:hover { background: #175482; color: white }
-
-#faq { background: var(--paper) }
-#faq .wrap { align-items: start }
+.information h2 { font-size: clamp(28px, 3vw, 42px); margin-bottom: 16px }
+.information p { font-size: 16px }
+.information p + p { margin-top: 12px }
+#faq h2 { font-size: 24px; margin-bottom: 6px }
 #faq a { text-decoration: underline; text-underline-offset: 4px }
-#offices p { margin-bottom: 14px }
-#offices a { display: inline-block; padding-block: 10px; line-height: 1.5 }
 details { border-bottom: 1px solid #082f5030 }
 summary { padding: 16px 0; display: flex; justify-content: space-between; gap: 20px; font-size: 17px; line-height: 1.45 }
 summary::-webkit-details-marker { display: none }
@@ -269,9 +269,9 @@ summary::after { content: "+"; color: var(--rust); font-size: 21px; line-height:
 details[open] summary::after { content: "−" }
 details p { padding-bottom: 22px; max-width: 60ch; font-size: 16px }
 
-footer { justify-content: space-between; flex-wrap: wrap; padding: 36px 0 max(20px, env(safe-area-inset-bottom)); font-size: 15px }
+footer { border-top: 1px solid var(--rule); justify-content: space-between; flex-wrap: wrap; padding: 22px 0 max(20px, env(safe-area-inset-bottom)); font-size: 15px }
 footer > a { padding-block: 13px }
-.site-credit { width: 100%; margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--rule); text-align: center; color: #48667f; font-size: 13px; line-height: 1.6 }
+.site-credit { width: 100%; margin-top: 14px; text-align: center; color: #48667f; font-size: 13px; line-height: 1.6 }
 .site-credit a { color: var(--navy); text-underline-offset: 3px }
 .site-credit a:is(:hover, :focus-visible) { text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 2px }
 
@@ -300,19 +300,12 @@ footer > a { padding-block: 13px }
   nav a + a { border-top: 1px solid #092f501a }
   .hero .wrap { grid-template-columns: 46% 49% }
   .lead p { max-width: 36ch }
-  .truck { left: 6%; width: 37% }
-  .choices article { display: block }
-  .mini { width: 170px; margin-bottom: 16px }
+  .truck { left: 10%; width: 37% }
+  #playRoute { right: 51% }
 }
 @media (max-width: 840px) {
-  .journey, .intro, #faq .wrap { grid-template-columns: minmax(0, 1fr); gap: 22px }
-  .route { width: min(100%, 525px); margin-inline: auto }
-  .journey p, .intro p { max-width: 62ch }
-  .lane { display: block }
-  .lane a { display: inline-block; margin-top: 18px; max-width: 100% }
-  .paths { gap: 15px }
-  .cta { font-size: 15px; gap: 10px }
-  #faq .wrap { display: flex; flex-direction: column-reverse; gap: 38px }
+  .information { grid-template-columns: minmax(0, 1fr); gap: 32px }
+  .information p { max-width: 64ch }
   footer { flex-direction: column; gap: 8px }
   footer img { margin-bottom: 12px }
   .site-credit { margin-top: 8px }
@@ -332,18 +325,13 @@ footer > a { padding-block: 13px }
   h1:lang(om), h1:lang(so) { font-size: min(8.95vw, 44px) }
   h1:lang(am) { font-size: min(9.4vw, 44px) }
   .lead p { font-size: 15px; line-height: 1.42; margin: auto; max-width: 44ch }
-  .vista { height: min(39vw, 225px); background-size: 172% 100%; background-position: 5% 100% }
-  .truck { width: 56%; left: 20%; bottom: 17% }
+  .vista { height: min(39vw, 225px) }
+  .road { width: 172%; max-width: none; left: -3.6% }
+  #playRoute { right: 2%; bottom: 5% }
+  .truck { width: min(56%, 344px); left: max(20%, calc(50% - 184px)); bottom: 17% }
   .desk { width: min(100%, 530px); margin: auto; padding: 0 0 30px }
   #shipment { border-radius: 20px }
-  .journey, .services, #network, #faq { padding-block: 42px }
-  .choices, .paths { grid-template-columns: minmax(0, 1fr); gap: 25px; margin-top: 24px }
-  .choices { margin-bottom: 24px; padding-block: 24px }
-  .choices article { display: grid; grid-template-columns: 29% 66%; align-items: start }
-  .mini { width: auto; margin-top: 4px }
-  .art svg { max-width: 265px }
-  .art { margin-bottom: 20px }
-  .paths article { padding-bottom: 24px }
+  .placeholder { min-height: 416px }
 }
 @media (max-width: 390px) {
   header .wrap { gap: 3px }
@@ -373,8 +361,12 @@ footer > a { padding-block: 13px }
   .region { justify-content: start; font-size: 10px }
   h1 { font-size: 4.9vw; margin: 8px 0 }
   h1:lang(om), h1:lang(so), h1:lang(am) { font-size: 3.6vw }
-  .vista { height: 25vw; background-size: 100% 100% }
-  .truck { width: 29%; left: 5% }
+  .vista { height: 25vw }
+  .road { width: 100%; left: 0 }
+  #playRoute { right: 58%; bottom: 0 }
+  #playRoute svg { width: 26px }
+  .placeholder { min-height: 362px }
+  .truck { width: 29%; left: 8% }
   .desk { padding-block: 8px 20px }
 }
 @media (max-height: 600px) and (max-width: 355px) {
@@ -384,7 +376,8 @@ footer > a { padding-block: 13px }
 @media (max-height: 360px) and (min-width: 550px) and (max-width: 660px) {
   html { --gutter: max(2vw, env(safe-area-inset-left), env(safe-area-inset-right)) }
   .hero .wrap { grid-template-columns: minmax(0, 1fr) min(68%, 362px) }
-  .truck { width: 26%; left: 3% }
+  .truck { width: 26%; left: 7% }
+  #playRoute { right: 65%; bottom: 56% }
   h1 { font-size: 4.15vw }
   h1:lang(om), h1:lang(so), h1:lang(am) { font-size: 3.05vw }
 }

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>SharedTrucks Freight Broker PLC | Gaadiidka xamuulka ee gudaha Itoobiya</title>
-  <meta name="description" content="Gaadiidleyda aan hubinnay ee ku kala sugan Itoobiya waxay internetka noogu soo sheegaan booska uga bannaan baabuurtooda. Waxaan kuu raadinnaa gaari u socda dhanka aad alaabta u dirayso. Kharashka waxaad la wadaagaysaa dadka kale.">
+  <meta name="description" content="Si aad alaab ugu dirto gudaha Itoobiya, la wadaag gaari dadka kale ee isla jidkaas maraya ama dalbo gaari kuu gaar ah. La hadal SharedTrucks ama weydii qiimaha.">
   <meta name="theme-color" content="#fffaf0">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="SharedTrucks">
@@ -12,9 +12,9 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/so/site.webmanifest">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/broker/assets/inter-variable.woff2">
-  <link rel="stylesheet" href="/broker/styles.css?v=60cb94e821">
-  <script src="/broker/site.js?v=2f4228e15f" defer></script>
-  <script src="https://cargochatter.com/shipment-widget.js" defer></script>
+  <link rel="stylesheet" href="/broker/styles.css?v=116e31cfcd">
+  <script src="/broker/site.js?v=420e6dbd3c" defer></script>
+  <script id="cc-loader" src="https://cargochatter.com/shipment-widget.js" defer></script>
   <link rel="canonical" href="https://sharedtrucks.com/so/">
   <link rel="alternate" hreflang="en" href="https://sharedtrucks.com/"/>
   <link rel="alternate" hreflang="am" href="https://sharedtrucks.com/am/"/>
@@ -23,8 +23,7 @@
   <link rel="alternate" hreflang="x-default" href="https://sharedtrucks.com/"/>
   <noscript>
     <style>
-      .menu, .language, .route, .mini, .art { display: none }
-      .journey, .choices article { display: block }
+      .menu, .language, .placeholder { display: none }
       .locale-links { display: flex; flex-wrap: wrap; gap: 6px 16px }
     </style>
   </noscript>
@@ -43,13 +42,12 @@
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
       <span>Rakib abka</span>
     </button>
-    <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Liiska">
+    <button data-close="Xir" data-menu="Liiska" class="menu" aria-expanded="false" aria-controls="nav" aria-label="Liiska">
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
     <nav id="nav">
-      <a href="#journey">Sidee u shaqaysaa?</a>
-      <a href="#services">Adeegyada</a>
-      <a href="#network">Nagu soo biir</a>
+      <a href="#shipment">Sheeko iyo qiime</a>
+      <a href="#services">Sidee u shaqaysaa?</a>
       <a href="#faq">Su’aalo</a>
       <a href="#offices">Nala xiriir</a>
     </nav>
@@ -65,28 +63,44 @@
         </div>
         <h1>Hal gaari. <span>Kharash la wadaago.</span></h1>
         <p>Waxaan kuu helnaa gaadiidle aan hubinnay. Bixi oo keliya qiimaha booska aad isticmaasho.</p>
-        <div class="vista" aria-hidden="true">
-          <div class="truck">
-            <img src="/broker/assets/freight.svg" width="720" height="280" alt="">
-            <img class="livery" src="/broker/assets/sharedtrucks-broker-horizontal.svg" width="228" height="46" alt="">
+        <div class="vista" role="group" aria-label="Gaarigu wuxuu rar la wadaago ku kala dejiyaa Bishoftu iyo Adama, dabadeed rar buuxa ayuu geeyaa Addis Ababa.">
+          <div class="landscape" aria-hidden="true">
+            <svg class="road" viewBox="0 0 1600 380" preserveAspectRatio="none">
+              <path stroke="#fff9e3" stroke-width="5" stroke-dasharray="98 107" d="m-58 315 1700-39"/>
+            </svg>
+            <div class="truck">
+              <div id="depot"></div>
+              <div id="rig">
+                <img src="/broker/assets/freight.svg" width="720" height="280" alt="">
+                <img class="livery" src="/broker/assets/sharedtrucks-broker-horizontal.svg" width="228" height="46" alt="">
+                <svg id="transfer" viewBox="0 0 720 280" data-addis="Addis Ababa" data-bishoftu="Bishoftu" data-adama="Adama"></svg>
+              </div>
+            </div>
           </div>
+          <button id="playRoute" type="button" hidden data-pause="Haki muuqaalka gaariga" data-play="Daar muuqaalka gaariga" aria-label="Haki muuqaalka gaariga">
+            <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 4h3v12H5zM12 4h3v12h-3z"/></svg>
+          </button>
         </div>
       </div>
       <div class="desk">
-        <aside class="notice" id="offline" role="status" hidden>
-          <span>Internet ma jiro. Dib ugu xir internetka si aad u wada hadasho ama qiime u codsato. Adeegyadeenna hoos ayaad ka akhrisan kartaa.</span>
-          <button type="button" hidden>Isku day mar kale</button>
-        </aside>
         <div id="shipment" tabindex="-1" data-cargochatter="sharedtrucks" data-language="so">
-          <a href="https://cargochatter.com/widget/sharedtrucks?lang=so">
-            <svg aria-hidden="true" viewBox="0 0 32 32">
-              <path d="M8 4h16a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H14l-8 5v-6a5 5 0 0 1-3-4V9a5 5 0 0 1 5-5Z"/>
-              <path d="M10 12h12m-12 5h7"/>
-            </svg>
-            <span>La hadal SharedTrucks ama codso qiimaha raridda</span>
-            <small>CargoChatter ↗</small>
-          </a>
+          <div class="placeholder" role="status">
+            <div class="skeleton" aria-label="Waxaan furaynaa wada hadalka iyo codsiga qiimaha">
+              <i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <div class="recovery">
+              <strong>Sheeko iyo qiime</strong>
+              <p class="unavailable">Xiriir lama samayn karin kooxda xamuulka. Halkan mar kale isku day.</p>
+              <p class="disconnected">Internet ma jiro. Dib ugu xir si aad ula hadasho kooxda ama aad qiime u codsato.</p>
+              <button type="button" data-cc-retry class="cta">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 11A8 8 0 1 0 18 18M20 5v6h-6"/></svg>
+                Isku day mar kale
+              </button>
+            </div>
+          </div>
+          <noscript><a class="no-js" href="mailto:sharedtrucks.cargo@gmail.com">iimayl ↗</a></noscript>
         </div>
+        <aside class="notice" id="offline" role="status" hidden>Internet ma jiro. Dib ugu xir si aad ula hadasho kooxda ama aad qiime u codsato.</aside>
         <aside class="notice" id="update" role="status" hidden>
           <span>Cusboonaysiin ayaa diyaar ah. Kaydi shaqadaada ka hor intaadan bogga dib u furin.</span>
           <button type="button">Dib u fur</button>
@@ -94,73 +108,24 @@
       </div>
     </div>
   </section>
-  <section class="wrap journey" id="journey">
-    <div>
-      <div class="eyebrow">Sidee u shaqaysaa?</div>
-      <h2>Hal gaari, alaab kala duwan<span>.</span></h2>
-      <p>Noo sheeg waxa aad dirayso, halka aad u dirayso iyo goorta la rabo. Waxaan eegnaa inta boos ee rarku u baahan yahay, culayskiisa iyo sida loo ilaalinayo si aan u dooranno rarka isla safri kara.</p>
-      <h3>Isla gaarigii ayaa alaabtaada gaarsiinaya meeshii aad u dirtay</h3>
-      <p>Waxaan u kala hormarinnaa rarista sida alaabta loo kala dejin doono. Alaabtaadu gaariga ayay saarnaanaysaa ilaa ay ka gaarto meeshii loogu talagalay. Inta jidka lagu jiro laguma dejiyo xarun xamuul lagu ururiyo.</p>
-    </div>
-    <div class="route" role="group" aria-label="Safarka gaari la wadaago">
-      <div id="map"></div>
-      <div class="controls"><strong id="caption"></strong><button id="playRoute" aria-label="Haki">Ⅱ</button></div>
-    </div>
-  </section>
-  <section class="services" id="services">
-    <div class="wrap">
-      <div class="intro">
-        <div><div class="eyebrow">Adeegyada</div><h2>Immisa boos ayaad u baahan tahay<span>?</span></h2></div>
-        <p>Waxaan gaadiid u diyaarinnaa beeraleyda, farsamayaqaannada, warshadaha waaweyn iyo shirkadaha alaabta qaybiya.</p>
-      </div>
-      <div class="choices">
-        <article><div class="mini"></div><div><h3>Gaari lala wadaago dad kale</h3><p>Xataa dhowr sanduuq ayaad la diri kartaa alaab kale oo la raacin karo. Waxaad bixisaa oo keliya qiimaha booska aad isticmaashay.</p></div></article>
-        <article><div class="mini"></div><div><h3>Gaari kuu gaar ah</h3><p>Waxaad gaari dhan u qabsan kartaa alaabtaada oo keliya, xataa haddii aysan buuxin gaariga.</p></div></article>
-      </div>
-      <div class="lane">
-        <div><h3>Si joogto ah ma ugu dirtaa alaab isla jidkaas?</h3><p>Nagala hadal heshiis gaadiid oo joogto ah. Waxaad heli kartaa qiimo dhimis ku xiran inta alaab ah ee aad dirto iyo inta jeer ee aad dirto.</p></div>
-        <a href="mailto:sharedtrucks.cargo@gmail.com?subject=Gaadiid%20joogto%20ah&amp;body=Halka%20laga%20qaadayo%3A%20%0D%0AHalka%20la%20geynayo%3A%20%0D%0ANooca%20iyo%20tirada%20xamuulka%3A%20%0D%0AInta%20jeer%20ee%20la%20dirayo%3A%20">Noo sheeg jidkaaga <span>↗</span></a>
-      </div>
-    </div>
-  </section>
-  <section id="network" class="wrap">
-    <div class="intro">
-      <div><div class="eyebrow">Nagu soo biir</div><h2>Nagu soo biir<span>.</span></h2></div>
-      <p>Waxaan hubinnaa xogta gaadiidleyda iyo darawallada ka hor inta aanan la shaqayn. Si joogto ah ayaan u eegnaa tayada shaqadooda. Waxaan ka gorgortannaa qiimaha oo aan isku dubbaridnaa goorta alaabta la qaadayo. Haddii qorshuhu is beddelo, waxaan la socodsiinnaa diraha, darawalka iyo qofka alaabta guddoomaya.</p>
-    </div>
-    <div class="paths">
-      <article>
-        <div class="art" aria-hidden="true"></div><h3>Dadka alaabta dira iyo kuwa guddooma</h3>
-        <p>Noo sheeg waxa aad dirayso, halka aad u dirayso iyo goorta aad dirayso. Waxaan kaa caawinaynaa inaad kala doorato gaari la wadaago iyo gaari kuu gaar ah.</p>
-        <a class="cta" href="#shipment">La hadal SharedTrucks <span>↑</span></a>
-      </article>
-      <article>
-        <div class="art" aria-hidden="true"></div><h3>Gaadiidleyda iyo darawallada</h3>
-        <p>Loadgistic noogu sheeg jidadka aad doorbidayso, safarrada aad qorshaysay, halka aad joogto, goorta aad diyaar tahay iyo booska kuu bannaan. Markaan hubinno xogtaada, waxaan kuu raadinnaa xamuul ku habboon safarkaaga.</p>
-        <a class="cta" href="https://loadgistic.com/signup?audience=PROVIDER" target="_blank" rel="noopener">Iska diiwaangeli Loadgistic <span>↗</span></a>
-      </article>
-    </div>
-  </section>
-  <section id="faq">
-    <div class="wrap">
-      <div id="offices">
-        <div class="eyebrow">Nala xiriir</div>
-        <h2>Nala xiriir<span>.</span></h2>
-        <p>Nagu soo booqo xafiisyadayada Jigjiga ama Addis Ababa haddii aad su’aal ka qabto xamuul, aad rabto heshiis gaadiid oo joogto ah ama aad u baahan tahay in lagaa caawiyo xallinta khilaaf.</p>
-        <a class="email" href="mailto:sharedtrucks.cargo@gmail.com?subject=Booqasho%20xafiis%20ama%20su%E2%80%99aal%20xamuul">Iimayl noogu soo dir si aad u hesho cinwaanka ama caawimo ↗</a>
-      </div>
-      <div class="questions">
-        <h3>Su’aalo</h3>
-        <details><summary>Jidadkee ayaad ka shaqaysaan?</summary><p>Waxaan isku dubbaridnaa gaadiidka u kala goosha magaalooyinka iyo gobollada gudaha Itoobiya. Helitaanka gaari wuxuu ku xiran yahay jidka, taariikhda iyo nooca xamuulka.</p></details>
-        <details><summary>Maxaan ku heshiinnaa ka hor inta aan alaabta la qaadin?</summary><p>Heshiiska aan internetka ku galno waxaan ku caddeynnaa qiimaha, goorta iyo halka alaabta laga qaadayo iyo halka la geynayo, iyo qof walba waxa uu qabanayo. Waxaan kuu diyaarin karnaa dad alaabta rara iyo kuwo dejiya.</p></details>
-        <details><summary>Ma arki karaa halka uu xamuulkaygu marayo?</summary><p>Haddii rarka la raaci karo, waxaan kuugu soo diraynaa xiriiriye wada sheekaysiga rarka. Si aad mar kale u hesho, fur “Rarkaaga” oo dooro shixnadda.</p></details>
-        <details><summary>Khudaar iyo miro cusub ma la raacin karaa alaab kale?</summary><p>Waxaan marka hore eegnaa muddada safarka, heerkulka ku habboon dalagga, sida loo xirxiray iyo nooca alaabta kale ee gaariga saaran.</p></details>
-        <details><summary>Maxaan sameeyaa haddii dhibaato timaaddo?</summary><p>Wixii dhacay noogu sheeg wada sheekaysiga rarka ama <a href="mailto:sharedtrucks.cargo@gmail.com?subject=Caawimo%20xamuul">iimayl</a>. Waxaan la hadalnaa darawalka, diraha iyo qofka alaabta guddoomaya si aan xal u helno. Haddii la xallin waayo, waxaan arrinta u gudbinnaa qofka masuulka ka ah.</p></details>
-      </div>
-    </div>
-  </section>
+  <div class="wrap information">
+    <section id="services">
+      <div class="eyebrow" id="journey">Sidee u shaqaysaa?</div>
+      <h2>Laga bilaabo qaadista ilaa keenista<span>.</span></h2>
+      <p>Noo sheeg waxa aad dirayso, halka loo wado iyo goorta aad rabto. Haddii rarku yar yahay, waxaan raadinaynaa rar kale oo isla jidkaas maraya si aad kharashka u wadaagtaan.</p>
+      <p>Ma rabtaa gaari kuu gaar ah? Na weydii qiimaha gaariga oo dhan. Labada xaaladoodba, alaabtaadu waxay ku gaari doontaa isla gaarigii lagu raray.</p>
+    </section>
+    <section id="faq">
+      <h2>Su’aalo</h2>
+      <details><summary>Jidadkee ayaad ka shaqaysaan?</summary><p>Waxaan isku dubbaridnaa gaadiidka u kala goosha magaalooyinka iyo gobollada gudaha Itoobiya. Helitaanka gaari wuxuu ku xiran yahay jidka, taariikhda iyo nooca xamuulka.</p></details>
+      <details><summary>Maxaan ku heshiinnaa ka hor inta aan alaabta la qaadin?</summary><p>Heshiiska aan internetka ku galno waxaan ku caddeynnaa qiimaha, goorta iyo halka alaabta laga qaadayo iyo halka la geynayo, iyo qof walba waxa uu qabanayo. Waxaan kuu diyaarin karnaa dad alaabta rara iyo kuwo dejiya.</p></details>
+      <details><summary>Ma arki karaa halka uu xamuulkaygu marayo?</summary><p>Haddii rarka la raaci karo, waxaan kuugu soo diraynaa xiriiriye wada sheekaysiga rarka. Si aad mar kale u hesho, fur “Rarkaaga” oo dooro shixnadda.</p></details>
+      <details><summary>Khudaar iyo miro cusub ma la raacin karaa alaab kale?</summary><p>Waxaan marka hore eegnaa muddada safarka, heerkulka ku habboon dalagga, sida loo xirxiray iyo nooca alaabta kale ee gaariga saaran.</p></details>
+      <details><summary>Maxaan sameeyaa haddii dhibaato timaaddo?</summary><p>Wixii dhacay noogu sheeg wada sheekaysiga rarka ama <a href="mailto:sharedtrucks.cargo@gmail.com?subject=Caawimo%20xamuul">iimayl</a>. Waxaan la hadalnaa darawalka, diraha iyo qofka alaabta guddoomaya si aan xal u helno. Haddii la xallin waayo, waxaan arrinta u gudbinnaa qofka masuulka ka ah.</p></details>
+    </section>
+  </div>
 </main>
-<footer class="wrap">
+<footer class="wrap" id="offices">
   <img width="196" src="/broker/assets/sharedtrucks-broker-horizontal.svg" alt="SharedTrucks Freight Broker PLC">
   <a href="mailto:sharedtrucks.cargo@gmail.com">sharedtrucks.cargo@gmail.com ↗</a>
   <a href="#top">Kor u noqo ↑</a>

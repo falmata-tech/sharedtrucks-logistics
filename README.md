@@ -1,12 +1,12 @@
 # SharedTrucks Freight Broker PLC
 
-The site serves English at `/`, Amharic at `/am/`, Afaan Oromoo at `/om/`, and Somali at `/so/`. Each page is static HTML with a canonical URL and alternate language links. The language picker keeps the current section. The route animation uses the current language and honors reduced motion.
+The site serves English at `/`, Amharic at `/am/`, Afaan Oromoo at `/om/`, and Somali at `/so/`. Each page is static HTML with a canonical URL and alternate language links. The language picker keeps the current section. The hero animation uses the current language and honors reduced motion. The truck delivers one shared load in Bishoftu and the other two in Adama. A full truckload goes from Adama to Addis Ababa. The two shipment options are explained next to the FAQ.
 
 ## Shipment requests
 
 The first section embeds CargoChatter for the **sharedtrucks** installation. The page supplies the public installation handle and language. CargoChatter owns the shipment form, conversations, authentication and storage. No account token, customer details or private key belongs in the static site.
 
-If the loader or frame fails, the localized link opens the same SharedTrucks workspace on CargoChatter. The shipper link under the freight network returns to that same panel. Transporter registration still opens Loadgistic. Dedicated route enquiries and office support remain available by email.
+If the external script fails, the site retries it once and keeps a local retry button available. The CargoChatter loader owns frame recovery after it mounts. It emits `cc-unavailable` if it cannot recover. The site keeps the customer on the same page and never replaces a healthy frame. The FAQ and footer provide email support.
 
 Before publishing, verify that CargoChatter serves the loader and full-page workspace, and that the installation is approved for the deployed website origin and assigned to the correct company. Serving the HTML alone does not register an installation.
 
@@ -14,7 +14,7 @@ Before publishing, verify that CargoChatter serves the loader and full-page work
 
 The header’s download button opens an install guide. A supported browser can offer a native install prompt. On iPhone or iPad, open the site in Safari, choose **Share → Add to Home Screen**, enable **Open as Web App** if offered, and tap **Add**. All four manifests share the app ID `/` and open the locale used at installation. On supported devices, the installed icon also offers shortcuts to chat and quotes, services and office contacts in that language. Save guest conversations before changing browsers or opening a new app context.
 
-After a successful online visit, the service worker provides the four public homepages and their static assets offline. Chat, quotes, sign-in, shipment information and Loadgistic require a connection. The host never queues work. The worker uses an explicit list from `scripts/public_files.py`, with versioned CSS and JavaScript URLs. It caches only the initial anonymous requests. It never stores responses from browsing, the widget, APIs, or private and signed URLs. Keep the public URLs free of personalized responses.
+After a successful online visit, the service worker provides the four public homepages and their static assets offline. Chat, quotes, sign-in and shipment information require a connection. The host never queues work. The worker uses an explicit list from `scripts/public_files.py`, with versioned CSS and JavaScript URLs. It caches only the initial anonymous requests. It never stores responses from browsing, the widget, APIs, or private and signed URLs. Keep the public URLs free of personalized responses.
 
 New public builds use a new cache name based on the page, asset and worker contents. An update waits for the user to choose **Reload** or for the old tabs to close. Other open tabs keep their current document. On reconnect an existing widget stays mounted to preserve drafts. If the cached page has no active widget, the app can recover on a network event, a return to the page, or a short series of checks against the public page. **Try again** also reloads it manually.
 
@@ -34,9 +34,9 @@ python3 scripts/test-site.py
 python3 scripts/preview.py
 ```
 
-Visit [localhost:4187](http://localhost:4187/) or [127.0.0.1:4187](http://127.0.0.1:4187/) for a cross-site check. The preview serves only the four homepages and their assets on loopback. It points the loader and fallback link to `http://localhost:3000`, where a development CargoChatter installation can allow `http://localhost:4187`. Without that app, the fallback link is visible but its destination is unavailable. The generated files themselves use the production CargoChatter origin.
+Visit [localhost:4187](http://localhost:4187/) or [127.0.0.1:4187](http://127.0.0.1:4187/) for a cross-site check. The preview serves only the four homepages and their assets on loopback. It points the loader to `http://localhost:3000`, where a development CargoChatter installation can allow `http://localhost:4187`. Without that app, the retry button stays on the client site. The generated files themselves use the production CargoChatter origin.
 
-Run `python3 scripts/build-locales.py --check` to compare the generated files without writing. In a browser, verify both widget actions on narrow screens in all four languages, block the loader to check the fallback link, and test the language picker, mobile menu, route play/pause, FAQ and network links. Check the install guide with the keyboard. After the worker activates, switch offline, reload each locale, verify that services and contact details are readable, then reconnect. Verify that the only cache entries on this origin are the four homepages and listed public assets.
+Run `python3 scripts/build-locales.py --check` to compare the generated files without writing. In a browser, verify both widget actions on narrow screens in all four languages, block the loader to check the retry control, then allow it and ensure the panel opens without navigation. Test the language picker, mobile menu, animation play/pause and FAQ. Check the install guide with the keyboard. After the worker activates, switch offline, reload each locale, verify that services and contact details are readable, then reconnect. Verify that the only cache entries on this origin are the four homepages and listed public assets.
 
 Run `node --test scripts/test-worker.cjs` with Node 20+ to exercise request filtering and worker update behavior without a server.
 
