@@ -45,6 +45,7 @@ class BrokerSite(unittest.TestCase):
                 self.assertEqual(len(page.select("dialog", id="install-guide")), 1)
                 self.assertEqual(len(page.select("aside", id="offline", hidden=None)), 1)
                 self.assertEqual(len(page.select("aside", id="update", hidden=None)), 1)
+                self.assertLess(source.index('<footer'), source.index('id="update"'))
                 self.assertNotIn("localhost", source)
                 self.assertNotIn("/shippers?browse", source)
                 self.assertNotIn("web3forms", source.lower())

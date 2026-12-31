@@ -185,14 +185,16 @@ async function enableOfflinePages() {
   const notice = $('#update')
   let requested = false
   function checkForUpdate() {
-    notice.hidden = !(registration.waiting && workers.controller)
+    notice.hidden = !(navigator.onLine && registration.waiting && workers.controller)
   }
   checkForUpdate()
+  addEventListener('online', checkForUpdate)
+  addEventListener('offline', checkForUpdate)
   registration.addEventListener('updatefound', () => {
     registration.installing?.addEventListener('statechange', checkForUpdate)
   })
   $('#update button').onclick = () => {
-    if (!registration.waiting) return checkForUpdate()
+    if (!navigator.onLine || !registration.waiting) return checkForUpdate()
     requested = true
     registration.waiting.postMessage('activate-update')
   }
