@@ -1,0 +1,46 @@
+{
+  "id": "/",
+  "scope": "/",
+  "start_url": "/am/",
+  "lang": "am",
+  "name": "SharedTrucks Freight Broker PLC",
+  "short_name": "SharedTrucks",
+  "description": "በኢትዮጵያ ለጋራ ጭነትም ሆነ ለሙሉ መኪና ዋጋ ይጠይቁ። SharedTrucks ከተረጋገጡ አጓጓዦች ጋር ጉዞዎችን በማቀድ ያለ ጭነት የሚደረግ ጉዞንና የመጓጓዣ ወጪን ይቀንሳል።",
+  "display": "standalone",
+  "shortcuts": [
+    {
+      "name": "ውይይትና ዋጋ",
+      "url": "/am/#shipment"
+    },
+    {
+      "name": "አገልግሎቶች",
+      "url": "/am/#services"
+    },
+    {
+      "name": "ጥያቄና መልስ",
+      "url": "/am/#faq"
+    }
+  ],
+  "theme_color": "#fffaf0",
+  "background_color": "#fffaf0",
+  "icons": [
+    {
+      "src": "/broker/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/broker/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/broker/assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

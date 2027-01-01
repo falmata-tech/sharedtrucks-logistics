@@ -1,0 +1,46 @@
+{
+  "id": "/",
+  "scope": "/",
+  "start_url": "/so/",
+  "lang": "so",
+  "name": "SharedTrucks Freight Broker PLC",
+  "short_name": "SharedTrucks",
+  "description": "Dalbo qiimaha gaari la wadaago ama mid kuu gaar ah gudaha Itoobiya. SharedTrucks waxay isku dubbariddaa xamuulka si loo yareeyo safarrada madhan iyo kharashka raridda.",
+  "display": "standalone",
+  "shortcuts": [
+    {
+      "name": "Sheeko iyo qiime",
+      "url": "/so/#shipment"
+    },
+    {
+      "name": "Adeegyada",
+      "url": "/so/#services"
+    },
+    {
+      "name": "Su’aalo",
+      "url": "/so/#faq"
+    }
+  ],
+  "theme_color": "#fffaf0",
+  "background_color": "#fffaf0",
+  "icons": [
+    {
+      "src": "/broker/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/broker/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/broker/assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

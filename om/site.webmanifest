@@ -1,0 +1,46 @@
+{
+  "id": "/",
+  "scope": "/",
+  "start_url": "/om/",
+  "lang": "om",
+  "name": "SharedTrucks Freight Broker PLC",
+  "short_name": "SharedTrucks",
+  "description": "Itoophiyaa keessatti fe’umsa waliiniif ykn konkolaataa guutuuf gatii gaafadhaa. SharedTrucks geejjibdoota mirkanaa’an waliin hojjechuudhaan imala duwwaa fi baasii geejjibaa hir’isuuf gargaara.",
+  "display": "standalone",
+  "shortcuts": [
+    {
+      "name": "Marii fi gatii",
+      "url": "/om/#shipment"
+    },
+    {
+      "name": "Tajaajiloota",
+      "url": "/om/#services"
+    },
+    {
+      "name": "Gaaffii fi deebii",
+      "url": "/om/#faq"
+    }
+  ],
+  "theme_color": "#fffaf0",
+  "background_color": "#fffaf0",
+  "icons": [
+    {
+      "src": "/broker/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/broker/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/broker/assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

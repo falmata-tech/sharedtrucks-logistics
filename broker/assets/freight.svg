@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280">
+ <defs>
+  <linearGradient id="cab" x2=".4" y2="1">
+   <stop stop-color="#ffb345"/><stop offset=".58" stop-color="#ff7825"/><stop offset="1" stop-color="#ec4c0f"/>
+  </linearGradient>
+  <linearGradient id="glass" x2=".4" y2="1">
+   <stop stop-color="#061d32"/><stop offset=".73" stop-color="#1c5060"/><stop offset="1" stop-color="#99c3c3"/>
+  </linearGradient>
+  <pattern id="reflect" width="48" height="10" patternUnits="userSpaceOnUse">
+   <path stroke="#fff9d4" stroke-width="7" d="M24 4h19"/>
+  </pattern>
+  <g id="wheel">
+   <ellipse cx="12" rx="34" ry="37" fill="#031521"/>
+   <circle r="37" fill="#071c2c"/><circle r="31" fill="none" stroke="#223844" stroke-width="3"/>
+   <circle r="23" fill="#94a9b6" stroke="#021322" stroke-width="2"/>
+   <path d="M-22 2a22 22 0 0 1 44 0Z" fill="#e5e6d9"/>
+   <circle r="18" fill="#294755"/><circle r="14" fill="none" stroke="#8ba4b2" stroke-width="5" stroke-dasharray="7 4"/>
+   <circle r="10" fill="#bac8c8"/><circle r="6" fill="#395567"/>
+  </g>
+ </defs>
+ <ellipse cx="359" cy="262" rx="354" ry="10" fill="#021322" opacity=".52"/>
+ <path fill="#05192a" d="M44 172h609v61H44z"/>
+ <use href="#wheel" x="636" y="213"/>
+ <path fill="#466477" d="M32 186h410v10H32zm364 13h97v28h-97Z"/>
+ <!-- Open stake bed, far side. The near rail sits in front of the cargo. -->
+ <path fill="#071f34" d="M8 146h478v44H8z"/>
+ <path fill="#24516e" d="M8 135h472v16H8z"/>
+ <path fill="#0d314d" d="M10 89h465v6H10zm0 18h465v8H10zm0 17h465v7H10z"/>
+ <path fill="#11314b" d="M8 83h8v77H8zm113 0h8v77h-8zm114 0h8v77h-8zm114 0h8v77h-8zm112 0h8v77h-8z"/>
+ <path fill="#0a2232" d="M462 20h29v169h-29z"/>
+ <path fill="#276080" d="M469 24h13v131h-13z"/>
+ <path d="M14 169h465v10H14Z" fill="url(#reflect)"/>
+ <path fill="#f76321" d="M8 183h17v14H8Zm0 17h10v8H8Z"/>
+ <path fill="#0b2635" d="M18 192h12v32h12v8H7v-8h11zm50 5h132v42H56Z"/>
+ <path fill="#93aab1" d="M245 197h122v35H245zm171-3h86v40h-86Z"/>
+ <path fill="#cbd9d9" d="M245 198h122v11H245zm171-4h86v7h-86Z"/>
+ <path fill="#2f5366" d="M260 194h7v41h-7zm83 0h7v41h-7zm91 0h6v41h-6zm48 0h6v41h-6Z"/>
+ <path fill="#0b2538" d="M226 206h15v40h-15zm153 0h19v40h-19Z"/>
+ <path stroke="#809ca2" stroke-width="7" d="M220 215h180m-180 22h180"/>
+ <path stroke="#ff7e30" stroke-width="3" d="M221 211h178"/>
+ <path fill="#0a2839" d="M503 49 470 57v107h25v-39h22Z"/>
+ <path stroke="#041e2e" stroke-width="8" stroke-linejoin="round" fill="url(#cab)" d="M498 173V37q0-13 13-13h77l72 17 30 77 2 95-29 12H501Z"/>
+ <path fill="#ba421d" d="m607 49 52-6 32 75v94l-68 4v-91Z"/>
+ <path fill="#ff7425" d="m588 35-92 3 4-12q8-15 19-14l53 2 84 17 10 11-59 4Z"/>
+ <path fill="#ffd67a" d="M503 25q7-11 17-11l55 2 14 15-82-1Z"/>
+ <path fill="#051e32" d="m523 57 68-3 20 72-88 6Zm87-3 52-4 24 62-59 7Z"/>
+ <path fill="url(#glass)" d="m532 62 56-2 15 61-71 6Zm83-2 44-4 20 52-50 7Z"/>
+ <path fill="#83b8bd" opacity=".35" d="m533 63 38-2-38 43zm54-3 4 15-38 49-14 1Zm35 20 20-22 14-1-28 40Z"/>
+ <path fill="#fca648" d="m525 134 90-6 2 12-92 6Z"/>
+ <path stroke="#b13d1b" stroke-width="2" fill="none" d="M516 52v110l92 19 9 20v-72"/>
+ <path fill="#08293e" d="M528 147h20v7h-20Zm-31 10 121 10v21l-121-22Z"/>
+ <path stroke="#061b29" stroke-width="5" fill="none" d="M600 61h24v48h-11m56-43h21v46h-12"/>
+ <path fill="#0f3449" d="M614 63h16v38h-16zm72 4h12v32h-12Z"/>
+ <path fill="#041c2c" d="m630 133 58-7 3 68-60 8Z"/>
+ <path stroke="#486774" stroke-width="4" d="m632 142 57-7m-57 17 57-7m-57 17 57-7m-57 17 57-7m-57 17 57-7m-57 17 57-7"/>
+ <path fill="#0b2538" d="m596 197 37 1 69-7v31l-72 11h-35Z"/>
+ <path fill="#95aebb" d="M622 207h10l68-10v14l-68 10h-10Z"/>
+ <path fill="#ffe39d" d="M620 177h16v18h-16zm66-8 9-1v16l-9 2Zm-39 35 27-4v10l-27 4Z"/>
+ <path fill="#fff" d="M620 178h15v8h-15zm66-8 9-1v9l-9 1Z"/>
+ <path fill="#0b2538" stroke="#315266" stroke-width="4" d="m503 229 4-23q11-32 50-32t50 47v9H503Z"/>
+ <use href="#wheel" x="102" y="225"/><use href="#wheel" x="180" y="225"/><use href="#wheel" x="555" y="222" transform="translate(-33 -13) scale(1.06)"/>
+</svg>

@@ -1,0 +1,49 @@
+// Generated with scripts/build-locales.py from public files only.
+const prefix = 'sharedtrucks-public-'
+const version = prefix + '$version'
+const pages = new Set($pages)
+const assets = new Set($assets)
+
+self.addEventListener('install', event => {
+  // Only anonymous, predefined requests can populate this cache.
+  const files = [...pages, ...assets].map(path => new Request(path, {
+    credentials: 'omit', redirect: 'error', cache: 'reload', mode: 'same-origin'
+  }))
+  event.waitUntil(caches.open(version).then(cache => cache.addAll(files)))
+})
+
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys()
+    await Promise.all(keys.filter(key => key.startsWith(prefix) && key !== version)
+      .map(key => caches.delete(key)))
+    await self.clients.claim()
+  })())
+})
+
+async function offlineHome(path) {
+  const page = await caches.match(path, {cacheName: version})
+  if (!page) return Response.error()
+  // A browser may report navigator.onLine even after the request failed.
+  // Mark the fallback itself, preserving the original security headers.
+  const html = (await page.text()).replace('<html ', '<html data-offline ')
+  const headers = new Headers(page.headers)
+  for (const name of ['content-length', 'content-encoding', 'etag']) headers.delete(name)
+  return new Response(html, {headers})
+}
+
+self.addEventListener('fetch', event => {
+  const request = event.request
+  const url = new URL(request.url)
+  if (request.method !== 'GET' || url.origin !== self.location.origin ||
+      request.headers.has('authorization') || request.headers.has('range')) return
+  const path = url.pathname + url.search
+  if (request.mode === 'navigate') {
+    // Fresh HTML when online. Only known homepages have an offline equivalent.
+    const home = path.replace(/\/index\.html$$/, '/')
+    if (!pages.has(home)) return
+    event.respondWith(fetch(request).catch(() => offlineHome(home)))
+  } else if (assets.has(path)) {
+    event.respondWith(caches.match(path, {cacheName: version}).then(response => response || fetch(request)))
+  }
+})

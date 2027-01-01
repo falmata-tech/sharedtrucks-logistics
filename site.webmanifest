@@ -1,27 +1,43 @@
 {
-  "name": "SharedTrucks Logistics",
+  "id": "/",
+  "scope": "/",
+  "start_url": "/",
+  "lang": "en",
+  "name": "SharedTrucks Freight Broker PLC",
   "short_name": "SharedTrucks",
-  "id": "./",
-  "start_url": "./",
-  "scope": "./",
-  "display": "browser",
-  "background_color": "#f4f7fa",
-  "theme_color": "#14293d",
+  "description": "Get a quote for a shared or full truckload in Ethiopia. We plan loads both ways to help businesses reach more buyers and transporters earn more per trip.",
+  "display": "standalone",
+  "shortcuts": [
+    {
+      "name": "Chat and quotes",
+      "url": "/#shipment"
+    },
+    {
+      "name": "Services",
+      "url": "/#services"
+    },
+    {
+      "name": "FAQs",
+      "url": "/#faq"
+    }
+  ],
+  "theme_color": "#fffaf0",
+  "background_color": "#fffaf0",
   "icons": [
     {
-      "src": "assets/icon-192.png?v=refined-s-v2",
+      "src": "/broker/assets/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "assets/icon-512.png?v=refined-s-v2",
+      "src": "/broker/assets/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "assets/icon-maskable-512.png?v=refined-s-v2",
+      "src": "/broker/assets/icon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
