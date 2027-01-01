@@ -10,6 +10,15 @@ ROOT = Path(__file__).resolve().parents[1]
 PORT = 4187
 
 
+def preview_page(path):
+    """Use the development fixture only on the loopback preview server."""
+    return (ROOT / PAGES[path]).read_bytes().replace(
+        b"https://cargochatter.com/", b"http://localhost:3000/"
+    ).replace(
+        b'data-cargochatter="sharedtrucksfreight"', b'data-cargochatter="sharedtrucks"'
+    )
+
+
 class Preview(BaseHTTPRequestHandler):
     def do_HEAD(self):
         self.do_GET()
@@ -28,9 +37,7 @@ class Preview(BaseHTTPRequestHandler):
             return
         if path in PAGES:
             mime = "text/html"
-            data = (ROOT / PAGES[path]).read_bytes().replace(
-                b"https://cargochatter.com/", b"http://localhost:3000/"
-            )
+            data = preview_page(path)
         elif path in ASSETS and (ROOT / path[1:]).is_file():
             mime = ASSETS[path]
             data = (ROOT / path[1:]).read_bytes()

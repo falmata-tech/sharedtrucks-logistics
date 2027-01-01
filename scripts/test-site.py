@@ -10,7 +10,7 @@ from html import unescape
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
 
-from preview import ASSETS, PAGES, ROOT
+from preview import ASSETS, PAGES, ROOT, preview_page
 
 
 class Page(HTMLParser):
@@ -53,6 +53,13 @@ class BrokerSite(unittest.TestCase):
                 self.assertNotIn("web3forms", source.lower())
                 self.assertEqual(len(page.select("script", src="https://cargochatter.com/shipment-widget.js", defer=None)), 1)
                 self.assertEqual(len(page.select("div", id="shipment", **{
+                    "data-cargochatter": "sharedtrucksfreight", "data-language": lang,
+                })), 1)
+                self.assertNotIn('data-cargochatter="sharedtrucks"', source)
+                local = preview_page(path).decode()
+                self.assertNotIn("sharedtrucksfreight", local)
+                self.assertIn("http://localhost:3000/shipment-widget.js", local)
+                self.assertEqual(len(Page(local).select("div", id="shipment", **{
                     "data-cargochatter": "sharedtrucks", "data-language": lang,
                 })), 1)
                 self.assertNotRegex(source.lower(), r"mailto:|[\w.+-]+@[\w.-]+\.[a-z]+")

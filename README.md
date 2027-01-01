@@ -4,7 +4,7 @@ The site serves English at `/`, Amharic at `/am/`, Afaan Oromoo at `/om/`, and S
 
 ## Shipment requests
 
-The first section embeds CargoChatter for the **sharedtrucks** installation. The page supplies the public installation handle and language. CargoChatter owns the shipment form, conversations, authentication and storage. No account token, customer details or private key belongs in the static site.
+The first section embeds CargoChatter for the **sharedtrucksfreight** installation. Only the loopback preview uses the **sharedtrucks** development fixture. The page supplies the public installation handle and language. CargoChatter owns the shipment form, conversations, authentication and storage. No account token, customer details or private key belongs in the static site.
 
 If the external script fails, the site retries it once and keeps a local retry button available. The CargoChatter loader owns frame recovery after it mounts. It emits `cc-unavailable` if it cannot recover. The site keeps the customer on the same page and never replaces a healthy frame. All contact links open the company widget, including the help link in the FAQ. The old office shortcut also lands there.
 

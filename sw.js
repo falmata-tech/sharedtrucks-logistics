@@ -1,6 +1,6 @@
 // Generated with scripts/build-locales.py from public files only.
 const prefix = 'sharedtrucks-public-'
-const version = prefix + '6c4dbd20c4e515f9'
+const version = prefix + '00bf1788d44ca3d2'
 const pages = new Set(["/", "/am/", "/om/", "/so/"])
 const assets = new Set([
   "/broker/styles.css?v=71aeb6d670",
